@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · Registro de hipótesis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-estudiante-hipotesis.css">
+</head>
+<body>
+
+<div class="ph-stage">
+
+  <!-- ============== HEADER ============== -->
+  <header class="ph-header">
+    <img src="assets/portal/header_bar.png" class="ph-header-bar" alt="Portal estudiante">
+
+    <nav class="ph-nav">
+      <a href="portal-estudiante.html" class="ph-nav-link ph-nav-inicio">Inicio</a>
+      <a href="portal-estudiante-registro.html" class="ph-nav-link ph-nav-equipo">Equipo</a>
+      <a href="portal-estudiante-hilo.html" class="ph-nav-link ph-nav-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== INTRO: Nota rosa + texto ============== -->
+  <div class="ph-intro">
+    <img src="assets/portal/hipotesis.png" class="ph-nota-rosa" alt="Hipótesis">
+    <p class="ph-texto-intro">
+      Este es el espacio para que el equipo registre las hipótesis que desarrollaron en el Cuadernillo de trabajo.
+    </p>
+  </div>
+
+  <!-- ============== TABLERO ============== -->
+  <div class="ph-tablero-wrap">
+    <img src="assets/hipotesis/tablero_hipotesis.png" class="ph-tablero" alt="">
+
+    <!-- Contenedor donde se agregan las notas (máx 2) -->
+    <div class="ph-notas-container" id="ph-notas-container"></div>
+
+    <!-- Tabs en la parte inferior del tablero -->
+    <div class="ph-tabs">
+      <a href="portal-estudiante.html" class="ph-tab ph-tab-inicio">
+        <img src="assets/hipotesis/pestana_inicio_activa.png" alt="Inicio">
+      </a>
+      <a href="portal-estudiante-registro.html" class="ph-tab ph-tab-equipo">
+        <img src="assets/hipotesis/pestana_equipo.png" alt="Equipo">
+      </a>
+      <a href="#" class="ph-tab ph-tab-hilo">
+        <img src="assets/hipotesis/pestana_hilo.png" alt="El hilo">
+      </a>
+    </div>
+  </div>
+
+  <!-- ============== BOTÓN NUEVA HIPÓTESIS ============== -->
+  <button class="ph-nueva-btn" id="ph-nueva-btn" aria-label="Nueva hipótesis">
+    <img src="assets/hipotesis/nueva_hipotesis.png" alt="">
+  </button>
+
+  <!-- ============== MODAL ============== -->
+  <div class="ph-modal-backdrop" id="ph-modal-backdrop" hidden>
+    <div class="ph-modal" role="dialog" aria-modal="true" aria-labelledby="ph-modal-title">
+
+      <div class="ph-modal-header">
+        <h2 class="ph-modal-title" id="ph-modal-title">Escribe tu hipótesis</h2>
+        <button class="ph-modal-close" id="ph-modal-close" aria-label="Cerrar">
+          <svg viewBox="0 0 28 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 2 L25 24 M25 2 L3 24"
+                  stroke="#FFFAED" stroke-width="3.5"
+                  stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ph-modal-body">
+        <p class="ph-modal-hint">Recuerda la estructura: <strong>Si</strong>… <strong>entonces</strong>… <strong>porque</strong>…</p>
+        <textarea
+          id="ph-modal-text"
+          class="ph-modal-textarea"
+          placeholder="Si usamos más… entonces… porque…"
+          maxlength="400"></textarea>
+        <div class="ph-modal-actions">
+          <button class="ph-modal-cancel" id="ph-modal-cancel">Cancelar</button>
+          <button class="ph-modal-save"   id="ph-modal-save">Guardar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <div class="ph-footer">
+    <p class="ph-footer-left">Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García</p>
+    <p class="ph-footer-right">Universidad del Norte &nbsp;&nbsp; 2026</p>
+  </div>
+
+</div>
+
+<script src="portal-estudiante-hipotesis.js"></script>
+</body>
+</html>

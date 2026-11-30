@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · Portal docente — El hilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-docente-hilo.css">
+</head>
+<body>
+
+<div class="ph-stage">
+
+  <!-- ============== HEADER ============== -->
+  <header class="ph-header">
+    <div class="ph-header-bar"></div>
+    <img src="assets/qhs/escudo_colegio.png" class="ph-escudo" alt="IED Alexander Von Humboldt">
+    <span class="ph-sep">|</span>
+    <img src="assets/isotipo_oscuro.png" class="ph-logo" alt="Loop">
+    <span class="ph-brand">Portal docente</span>
+
+    <nav class="ph-nav">
+      <a href="portal-docente.html" class="ph-nav-link ph-nav-inicio">Inicio</a>
+      <a href="portal-docente-qhs.html" class="ph-nav-link ph-nav-queHago">¿Qué hago si...?</a>
+      <a href="portal-docente-hilo.html" class="ph-nav-link ph-nav-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== TÍTULO ============== -->
+  <h1 class="ph-titulo">Aquí puedes revisar el progreso de tus estudiantes</h1>
+
+  <!-- ============== SELECTOR DE GRUPOS ============== -->
+  <div class="ph-selector">
+    <span class="ph-selector-label">Ver grupo:</span>
+    <div class="ph-tabs" id="ph-tabs">
+      <!-- rellenado por JS -->
+    </div>
+  </div>
+
+  <!-- ============== TABLERO ============== -->
+  <div class="ph-tablero">
+    <img src="assets/hilo/tablero_hilo_limpio.png" class="ph-tablero-img" alt="">
+    <div class="ph-tablero-content" id="ph-tablero-content">
+      <!-- rellenado por JS según grupo -->
+    </div>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="ph-footer">
+    <p>Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García · Universidad del Norte · 2026</p>
+  </footer>
+
+</div>
+
+<script src="portal-docente-hilo.js"></script>
+</body>
+</html>

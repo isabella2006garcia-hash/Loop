@@ -1,0 +1,791 @@
+/* =========================================================
+   LOOP — Portal docente · Pantalla MODELO LOOP
+   ========================================================= */
+
+:root {
+  --verde-oscuro:  #143A1E;
+  --crema:         #FFFAED;
+  --turquesa:      #50E7E6;
+  --verde-azul:    #138E85;
+  --verde-medio:   #76B683;
+  --verde-char:    #184F22;
+  --verde-nota:    #B5D5B3;
+  --polaroid-bg:   #F0E8D0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--crema);
+  font-family: 'Balsamiq Sans', sans-serif;
+  color: var(--verde-oscuro);
+  overflow-x: hidden;
+}
+
+.pd-stage {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  background: var(--crema);
+  overflow: hidden;
+  padding-bottom: 104px; /* altura del footer */
+}
+
+/* ====================================================
+   HEADER (coords Figma 380:224)
+   ==================================================== */
+
+.pd-header {
+  position: relative;
+  width: 1440px;
+  height: 91px;
+  z-index: 50;
+}
+
+.pd-header-bar {
+  position: absolute;
+  left: -21px;
+  top: 0;
+  width: 1461px;
+  height: 91px;
+  background: var(--verde-nota);
+  pointer-events: none;
+}
+
+.pd-escudo {
+  position: absolute;
+  left: 58px;
+  top: 17px;
+  width: 52px;
+  height: 57px;
+  object-fit: contain;
+  z-index: 55;
+}
+
+.pd-logo {
+  position: absolute;
+  left: 174px;
+  top: 20px;
+  width: 59px;
+  height: 59px;
+  object-fit: contain;
+  z-index: 55;
+}
+
+.pd-sep {
+  position: absolute;
+  left: 131px;
+  top: 7px;
+  width: 21px;
+  height: 44px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  color: var(--verde-char);
+  text-align: center;
+  z-index: 55;
+  pointer-events: none;
+}
+
+.pd-brand {
+  position: absolute;
+  left: 276px;
+  top: 35px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--verde-char);
+  z-index: 55;
+  pointer-events: none;
+}
+
+/* Botón regresar al menú — reubicado a la izquierda del nav para no chocar con Modelo Loop */
+.pd-regresar {
+  position: absolute;
+  left: 440px;
+  top: 30px;
+  height: 34px;
+  padding: 0 20px;
+  background: var(--verde-medio);
+  border: 3px solid var(--crema);
+  border-radius: 80px;
+  box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--crema);
+  white-space: nowrap;
+  transition: transform 0.15s ease;
+  z-index: 60;
+}
+.pd-regresar:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 2px var(--turquesa));
+}
+
+/* Nav derecha */
+.pd-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 91px;
+  z-index: 60;
+}
+
+.pd-nav-link {
+  position: absolute;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--verde-azul);
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(.34,1.26,.64,1),
+              color 0.2s ease,
+              background 0.2s ease,
+              text-shadow 0.2s ease;
+}
+.pd-nav-link:hover {
+  transform: scale(1.12);
+  color: var(--verde-char);
+  text-shadow: 0 2px 0 rgba(255,255,255,0.4);
+}
+.pd-nav-link:active {
+  transform: scale(0.95);
+}
+
+.pd-nav-modelo {
+  left: 890px;
+  top: 31px;
+  width: 140px;
+  color: var(--verde-char);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2.5px;
+  text-decoration-color: var(--verde-azul);
+  animation: pd-active-bob 2.6s ease-in-out infinite;
+}
+.pd-nav-modelo:hover { animation-play-state: paused; }
+
+.pd-nav-queHago {
+  left: 1050px;
+  top: 31px;
+  width: 180px;
+}
+.pd-nav-hilo {
+  left: 1254px;
+  top: 31px;
+  width: 120px;
+}
+
+@keyframes pd-active-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* ====================================================
+   HERO
+   ==================================================== */
+
+.pd-hero {
+  position: relative;
+  width: 1440px;
+  padding: 120px 220px 100px;
+  text-align: center;
+  background: var(--crema);
+  border-bottom: 3px dashed var(--verde-medio);
+}
+
+.pd-hero-deco {
+  position: absolute;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.pd-hero-rumbo {
+  width: 160px;
+  left: 60px;
+  top: 100px;
+  transform: rotate(-12deg);
+  animation: pd-float 5s ease-in-out infinite;
+}
+
+.pd-hero-mira {
+  width: 150px;
+  right: 60px;
+  top: 140px;
+  transform: rotate(10deg);
+  animation: pd-float 6s ease-in-out infinite reverse;
+}
+
+@keyframes pd-float {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-20px) rotate(-10deg); }
+}
+
+.pd-hero-title {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  color: var(--verde-char);
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+.pd-hero-text {
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--verde-oscuro);
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.pd-hero-indicator {
+  margin-top: 60px;
+  font-size: 15px;
+  color: var(--verde-azul);
+}
+.pd-hero-arrow {
+  font-size: 32px;
+  margin-top: 8px;
+  animation: pd-bounce 2s ease-in-out infinite;
+}
+@keyframes pd-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* ====================================================
+   BLOQUES — estructura común
+   ==================================================== */
+
+.pd-block {
+  position: relative;
+  width: 1440px;
+  padding: 90px 160px 100px;
+}
+
+.pd-block-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.pd-block-num {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--verde-medio);
+  opacity: 0.6;
+  line-height: 1;
+}
+
+.pd-block-title {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--verde-char);
+  line-height: 1.1;
+}
+
+.pd-block-intro {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--verde-oscuro);
+  max-width: 980px;
+  margin-bottom: 50px;
+}
+
+/* ====================================================
+   BLOQUE 1 — El ciclo (2×2 con flechas en loop)
+   ==================================================== */
+
+.pd-block-ciclo {
+  background: var(--verde-nota);
+}
+
+.pd-ciclo-grid {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  grid-template-rows: auto 80px auto;
+  gap: 20px;
+  max-width: 980px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.pd-ciclo-card {
+  background: var(--crema);
+  border-radius: 22px;
+  padding: 30px 28px;
+  box-shadow: 0 8px 0 rgba(20,58,30,0.15);
+  border: 3px solid var(--verde-char);
+  position: relative;
+}
+.pd-ciclo-card h3 {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--verde-char);
+  margin-bottom: 10px;
+}
+.pd-ciclo-card p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--verde-oscuro);
+}
+
+.pd-ciclo-num {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 54px;
+  height: 54px;
+  background: var(--turquesa);
+  color: var(--verde-char);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--verde-char);
+  box-shadow: 0 4px 0 rgba(20,58,30,0.2);
+}
+
+.pd-ciclo-1 { grid-column: 1; grid-row: 1; }
+.pd-ciclo-2 { grid-column: 3; grid-row: 1; }
+.pd-ciclo-3 { grid-column: 3; grid-row: 3; }
+.pd-ciclo-4 { grid-column: 1; grid-row: 3; }
+
+.pd-ciclo-arrow {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  color: var(--verde-char);
+  text-align: center;
+}
+.pd-ciclo-arrow-1 { grid-column: 2; grid-row: 1; }
+.pd-ciclo-arrow-2 { grid-column: 3; grid-row: 2; }
+.pd-ciclo-arrow-3 { grid-column: 2; grid-row: 3; }
+.pd-ciclo-arrow-4 { grid-column: 1; grid-row: 2; }
+
+/* ====================================================
+   BLOQUE 2 — Sesiones (timeline horizontal 4 cards)
+   ==================================================== */
+
+.pd-block-sesiones {
+  background: var(--verde-char);
+  color: var(--crema);
+}
+.pd-block-sesiones .pd-block-title { color: var(--turquesa); }
+.pd-block-sesiones .pd-block-num   { color: var(--verde-medio); opacity: 0.8; }
+
+.pd-sesiones-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  position: relative;
+}
+
+.pd-sesiones-timeline::before {
+  content: '';
+  position: absolute;
+  top: 48px;
+  left: 60px;
+  right: 60px;
+  height: 4px;
+  background: var(--turquesa);
+  z-index: 0;
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+.pd-sesion {
+  background: var(--crema);
+  color: var(--verde-oscuro);
+  border-radius: 20px;
+  padding: 70px 22px 28px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 10px 0 rgba(0,0,0,0.25);
+}
+
+.pd-sesion-badge {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--turquesa);
+  color: var(--verde-char);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  padding: 8px 20px;
+  border-radius: 60px;
+  border: 3px solid var(--verde-char);
+  white-space: nowrap;
+}
+
+.pd-sesion-char {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pd-sesion p {
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+.pd-sesion em {
+  color: var(--verde-azul);
+  font-style: italic;
+}
+
+/* ====================================================
+   BLOQUE 3 — Las 3 reglas
+   ==================================================== */
+
+.pd-block-reglas {
+  background: var(--crema);
+}
+
+.pd-reglas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.pd-regla {
+  background: var(--polaroid-bg);
+  border-radius: 16px;
+  padding: 36px 28px 32px;
+  box-shadow: 0 8px 20px rgba(20,58,30,0.12);
+  border: 2px solid var(--verde-char);
+  position: relative;
+  transform: rotate(-1deg);
+  transition: transform 0.25s ease;
+}
+.pd-regla:nth-child(2) { transform: rotate(0.5deg); }
+.pd-regla:nth-child(3) { transform: rotate(-0.7deg); }
+
+.pd-regla:hover { transform: rotate(0) scale(1.03); }
+
+.pd-regla-num {
+  display: inline-block;
+  background: var(--verde-azul);
+  color: var(--crema);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.pd-regla h3 {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--verde-char);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.pd-regla p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--verde-oscuro);
+}
+
+/* ====================================================
+   BLOQUE 4 — Qué cambia y qué no (2 columnas)
+   ==================================================== */
+
+.pd-block-cambia {
+  background: var(--verde-nota);
+}
+
+.pd-cambia-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.pd-cambia-col {
+  background: var(--crema);
+  border-radius: 20px;
+  padding: 36px 36px 40px;
+  border: 3px solid var(--verde-char);
+  box-shadow: 0 8px 0 rgba(20,58,30,0.15);
+}
+
+.pd-cambia-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed var(--verde-medio);
+}
+
+.pd-cambia-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--crema);
+}
+
+.pd-cambia-mantiene .pd-cambia-icon { background: var(--verde-azul); }
+.pd-cambia-muta     .pd-cambia-icon { background: var(--verde-medio); }
+
+.pd-cambia-head h3 {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--verde-char);
+}
+
+.pd-cambia-col ul {
+  list-style: none;
+}
+.pd-cambia-col li {
+  position: relative;
+  padding: 10px 0 10px 28px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--verde-oscuro);
+  border-bottom: 1px dashed rgba(20,58,30,0.15);
+}
+.pd-cambia-col li:last-child { border-bottom: none; }
+
+.pd-cambia-mantiene li::before {
+  content: '●';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  color: var(--verde-azul);
+  font-size: 14px;
+}
+.pd-cambia-muta li::before {
+  content: '◆';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  color: var(--verde-medio);
+  font-size: 14px;
+}
+
+/* ====================================================
+   BLOQUE 5 — Diseña tu laboratorio (9 pasos)
+   ==================================================== */
+
+.pd-block-disenar {
+  background: var(--crema);
+}
+
+.pd-pasos {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.pd-paso {
+  background: var(--polaroid-bg);
+  border-radius: 14px;
+  padding: 22px 22px 22px 70px;
+  position: relative;
+  border: 2px solid var(--verde-char);
+  box-shadow: 0 5px 0 rgba(20,58,30,0.15);
+  transition: transform 0.2s ease;
+  min-height: 130px;
+}
+.pd-paso:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 0 rgba(20,58,30,0.2);
+}
+
+.pd-paso-num {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 40px;
+  height: 40px;
+  background: var(--verde-char);
+  color: var(--turquesa);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-paso p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--verde-oscuro);
+}
+.pd-paso strong {
+  color: var(--verde-azul);
+  font-weight: 700;
+}
+
+/* ====================================================
+   BLOQUE 6 — Checklist para revisar
+   ==================================================== */
+
+.pd-block-revisar {
+  background: var(--verde-char);
+  color: var(--crema);
+  border-radius: 40px 40px 0 0;
+  margin-top: 30px;
+}
+.pd-block-revisar .pd-block-title { color: var(--turquesa); }
+.pd-block-revisar .pd-block-num   { color: var(--verde-medio); opacity: 0.8; }
+.pd-block-revisar .pd-block-intro { color: var(--crema); opacity: 0.9; }
+
+.pd-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.pd-check {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,250,237,0.08);
+  border: 2px solid rgba(80,231,230,0.3);
+  border-radius: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pd-check:hover {
+  background: rgba(255,250,237,0.14);
+  border-color: var(--turquesa);
+  transform: translateX(4px);
+}
+
+.pd-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pd-check-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 3px solid var(--turquesa);
+  background: transparent;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.pd-check-box::after {
+  content: '✓';
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--verde-char);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pd-check input:checked ~ .pd-check-box {
+  background: var(--turquesa);
+}
+.pd-check input:checked ~ .pd-check-box::after {
+  opacity: 1;
+}
+
+.pd-check-text {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--crema);
+}
+.pd-check input:checked ~ .pd-check-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Cierre */
+.pd-cierre {
+  margin: 60px auto 0;
+  max-width: 700px;
+  text-align: center;
+  padding: 36px 30px;
+  background: var(--turquesa);
+  border-radius: 20px;
+  color: var(--verde-char);
+  position: relative;
+}
+
+.pd-cierre-char {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin: 0 auto 14px;
+  display: block;
+}
+
+.pd-cierre p {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+/* ====================================================
+   FOOTER (coords Figma)
+   ==================================================== */
+
+.pd-footer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1440px;
+  height: 104px;
+  background: var(--turquesa);
+  display: flex;
+  align-items: center;
+  padding: 0 48px;
+}
+
+.pd-footer p {
+  font-size: 16px;
+  color: var(--crema);
+}

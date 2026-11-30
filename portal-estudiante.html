@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · Portal estudiante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-estudiante.css">
+</head>
+<body>
+
+<div class="pe-stage">
+
+  <!-- ============== HEADER ============== -->
+  <header class="pe-header">
+    <img src="assets/portal/header_bar.png" class="pe-header-bar" alt="Portal estudiante">
+
+    <nav class="pe-nav">
+      <a href="portal-estudiante.html" class="pe-nav-link pe-nav-inicio">Inicio</a>
+      <a href="#" class="pe-nav-link pe-nav-equipo" data-target="equipo">Equipo</a>
+      <a href="#" class="pe-nav-link pe-nav-hilo"   data-target="el-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== TABLERO ============== -->
+  <div class="pe-tablero-wrap">
+
+    <!-- El tablero corcho (ya trae marco de madera y "2026" baked) -->
+    <img src="assets/portal/tablero.png" class="pe-tablero" alt="">
+
+    <!-- Camino azul decorativo -->
+    <div class="pe-camino">
+      <img src="assets/portal/camino_azul.png" alt="">
+    </div>
+
+    <!-- Personajes -->
+    <img src="assets/portal/brujula.png" class="pe-char pe-brujula" alt="Rumbo">
+    <img src="assets/portal/hipotesis.png" class="pe-char pe-hipotesis" alt="Hipótesis">
+    <img src="assets/portal/tache.png" class="pe-char pe-tache" alt="Marca">
+    <img src="assets/portal/lupa.png" class="pe-char pe-lupa" alt="Mira">
+    <img src="assets/portal/bandera.png" class="pe-char pe-bandera" alt="Meta">
+
+    <!-- Nota amarilla "Registra tu equipo aquí" -->
+    <button class="pe-nota" id="pe-nota" aria-label="Registra tu equipo">
+      <img src="assets/portal/nota_inactiva.png" class="pe-nota-img pe-nota-inactiva" alt="">
+      <img src="assets/portal/nota_activa.png"   class="pe-nota-img pe-nota-activa"   alt="">
+      <span class="pe-nota-text" id="pe-nota-text">Registra tu equipo aquí</span>
+    </button>
+
+  </div>
+
+  <!-- ============== BOCADILLO ============== -->
+  <div class="pe-bocadillo" id="pe-bocadillo">
+    <img src="assets/portal/bocadillo.png" class="pe-bocadillo-img" alt="">
+    <p class="pe-bocadillo-text">
+      Haz click sobre la nota para registrarte en uno de los grupos y comenzar su experiencia en el Lab-erinto.
+    </p>
+  </div>
+
+  <!-- ============== TABS DEBAJO DEL TABLERO ============== -->
+  <div class="pe-tabs">
+    <button class="pe-tab pe-tab-active" data-target="inicio" aria-current="page">
+      <img src="assets/portal/pestana_inicio_activa.png" alt="Inicio">
+    </button>
+    <button class="pe-tab" data-target="equipo">
+      <img src="assets/portal/pestana_equipo.png" alt="Equipo">
+    </button>
+    <button class="pe-tab" data-target="el-hilo">
+      <img src="assets/portal/pestana_hilo.png" alt="El hilo">
+    </button>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <div class="pe-footer">
+    <p class="pe-footer-left">Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García</p>
+    <p class="pe-footer-right">Universidad del Norte &nbsp;&nbsp; 2026</p>
+  </div>
+
+</div>
+
+<script src="portal-estudiante.js"></script>
+</body>
+</html>

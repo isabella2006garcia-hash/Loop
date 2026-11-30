@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ============== HERO ============== -->
+  <img src="assets/header.png" class="hero" alt="Loop">
+
+  <!-- ============== INSTRUCCIÓN ============== -->
+  <p class="instruccion">Haz click en los textos para visualizar la información</p>
+
+  <!-- ============== CAMINO + LÍNEA (un solo PNG) ============== -->
+  <img src="assets/camino_linea.png" class="camino-web" alt="">
+
+  <!-- SVG invisible: mantiene el path para que script.js calcule la posición del ovillo -->
+  <svg class="linea-azul" viewBox="0 0 1178 805" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path id="camino-path" d="M0.726685 9.14394C101.785 -0.694327 111.633 35.2368 118.057 74.1622C124.48 113.088 123.856 133.098 145.034 151.158C180.147 181.1 208.888 183.513 248.661 170.834C280.095 160.814 297.51 143.565 303.472 116.937C310.752 84.4281 295.719 61.5609 318.46 42.5085C337.739 26.3558 349.965 24.3672 374.127 31.3871C401.608 39.3712 421.048 55.0685 429.795 82.2895C440.928 116.937 443.223 131.691 434.933 164.418C425.205 202.823 412.238 220.453 382.263 238.846C352.781 256.937 329.219 231.847 295.336 238.846C252.17 247.763 226.38 272.18 210.55 313.275C198.3 345.08 197.607 365.158 210.55 396.687C226.783 436.227 272.901 434.239 295.336 469.833C324.455 516.03 298.207 544.049 290.626 588.32C285.059 620.829 293.983 654.001 318.46 684.564C332.162 701.674 364.027 717.498 401.961 701.674C440.928 685.42 431.113 626.897 457.2 573.776C468.334 551.106 485.282 535.798 510.727 536.562C535.511 537.306 551.835 551.533 551.835 584.898C551.835 618.263 550.183 695.4 582.666 754.288C594.228 775.247 623.927 798.04 663.17 797.491C701.57 796.952 724.487 790.157 738.107 754.288C751.727 718.418 759.946 687.558 749.669 665.315C727.849 618.091 672.667 630.676 640.047 590.886C623.565 570.783 612.238 552.64 605.361 527.579C598.485 502.519 605.361 399.681 639.19 382.571C673.019 365.461 706.848 363.75 733.825 390.699C760.802 417.647 767.747 498.592 802.767 512.18C837.787 525.769 857.15 482.552 857.15 445.023C857.15 392.41 850.337 378.882 864.858 341.507C882.937 294.974 919.55 264.859 969.341 260.662C995.233 258.479 1029.65 268.749 1050.7 292.316C1070.13 314.07 1077.25 348.419 1077.25 365.461C1077.25 400.965 1078.09 431.936 1056.7 468.549C1032.57 509.847 986.47 493.359 962.49 524.585C938.51 555.811 937.392 592.529 959.921 624.679C980.903 654.621 1001.03 652.055 1045.99 649.488C1068.81 648.186 1094.21 640.933 1117.07 640.933C1158.73 640.933 1177.23 640.933 1177.23 640.933" stroke-width="15" stroke="transparent" fill="none"/>
+  </svg>
+
+  <img src="assets/inicio_camino.png" id="marca-inicio" alt="">
+
+  <!-- ============== MENU ITEMS (texto solo; outline azul menta vía CSS) ============== -->
+  <button class="menu-item quees-menu"   data-target="quees"         data-percentage="0.12">
+    <img src="assets/quees_no_act.png"   alt="¿Qué es?">
+  </button>
+
+  <button class="menu-item valores-menu" data-target="valores"       data-percentage="0.35">
+    <img src="assets/valores_no_act.png" alt="Valores">
+  </button>
+
+  <button class="menu-item mision-menu"  data-target="mision"        data-percentage="0.52">
+    <img src="assets/mision_no_act.png"  alt="Misión">
+  </button>
+
+  <button class="menu-item vision-menu"  data-target="vision"        data-percentage="0.72">
+    <img src="assets/vision_no_act.png"  alt="Visión">
+  </button>
+
+  <button class="menu-item inses-menu"   data-target="iniciarsesion" data-percentage="0.90">
+    <img src="assets/inses_no_act.png"   alt="Iniciar sesión">
+  </button>
+
+  <!-- ============== DIVISOR ============== -->
+  <div class="divisor"></div>
+
+  <!-- ============== ¿QUÉ ES? ============== -->
+  <section id="quees">
+    <img src="assets/quees_titulo.png" class="quees-titulo" alt="¿Qué es?">
+
+    <div class="definicion">
+      <p>
+        Loop es un modelo para convertir un laboratorio en una experiencia de
+        <strong>pensamiento científico</strong> en la que los estudiantes
+        plantean una hipótesis, la prueban, analizan con evidencia y ajustan
+        para volver a explorar. El docente puede cambiar el tema del
+        laboratorio; la <strong>metodología se mantiene.</strong>
+      </p>
+    </div>
+
+    <img src="assets/tarjeta_ciclo.png" class="tarjeta tarjeta-ciclo" alt="">
+    <img src="assets/tarjeta_reglas.png" class="tarjeta tarjeta-reglas" alt="">
+    <img src="assets/tarjeta_grupo_decide.png" class="tarjeta tarjeta-grupo" alt="">
+
+    <button class="regresar-menu regresar-turquesa" style="top: 2800px;">
+      Regresar al menú
+    </button>
+  </section>
+
+  <!-- ============== MISIÓN ============== -->
+  <section id="mision">
+    <img src="assets/mision_fondo.png" class="mision-fondo" alt="">
+
+    <div class="mision-texto-wrap">
+      <p class="mision-texto-grande">
+        Impulsar el paso de una educación transaccional a una pedagogía constructivista en el laboratorio.
+      </p>
+      <p class="mision-texto-chico">
+        Es pasar de seguir instrucciones para entregar un resultado a construir el aprendizaje a partir de las propias decisiones y evidencias.
+      </p>
+    </div>
+
+    <img src="assets/mision_no_act.png" class="mision-titulo" alt="Misión">
+
+    <button class="regresar-menu regresar-turquesa" style="top: 3431px;">
+      Regresar al menú
+    </button>
+  </section>
+
+  <!-- ============== VISIÓN ============== -->
+  <section id="vision">
+    <img src="assets/vision_fondo.png" class="vision-fondo" alt="">
+
+    <img src="assets/vision_no_act.png" class="vision-titulo" alt="Visión">
+
+    <p class="vision-texto">
+      Que docentes puedan llevar el recorrido de Loop a otros laboratorios, cambiando el tema y no el camino.
+    </p>
+
+    <button class="regresar-menu regresar-verde" style="top: 4095px;">
+      Regresar al menú
+    </button>
+  </section>
+
+  <!-- ============== VALORES ============== -->
+  <section id="valores">
+    <img src="assets/valores_no_act.png" class="valores-titulo" alt="Valores">
+
+    <div class="valor-card autonomia">
+      <h3>Autonomía</h3>
+      <p>El grupo decide qué explorar y qué cambiar. El docente acompaña, pero las decisiones son de los estudiantes.</p>
+    </div>
+
+    <div class="valor-card trabajo-equipo">
+      <h3>Trabajo en equipo</h3>
+      <p>Cada integrante aporta ideas, observaciones y registros. Las decisiones se toman entre todos.</p>
+    </div>
+
+    <div class="valor-card mejora-continua">
+      <h3>Mejora continua</h3>
+      <p>Cada resultado, salga como se esperaba o no, sirve de punto de partida para ajustar y volver a intentar.</p>
+    </div>
+
+    <div class="valor-card creatividad">
+      <h3>Creatividad</h3>
+      <p>Proponer cambios propios para explorar, siempre con una razón que los explique.</p>
+    </div>
+
+    <button class="regresar-menu regresar-turquesa" style="top: 5187px;">
+      Regresar al menú
+    </button>
+  </section>
+
+  <!-- ============== INICIAR SESIÓN (BOTTOM) ============== -->
+  <section id="iniciarsesion">
+    <p class="aqui-comienza">¡Aquí comienza el camino del aprendizaje!</p>
+    <button class="inses-grande" aria-label="Iniciar sesión">
+      <img src="assets/inses_no_act.png" class="no-act" alt="">
+      <img src="assets/inses_act.png" class="act" alt="">
+    </button>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <div class="footer-cian">
+    <p class="footer-left">Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García</p>
+    <p class="footer-right">Universidad del Norte &nbsp;&nbsp; 2026</p>
+  </div>
+
+</div>
+
+<!-- ============== MODAL (según Figma 332:71) ============== -->
+<div id="modal-login" class="modal-overlay" aria-hidden="true">
+  <div class="modal-box">
+
+    <!-- Cabecera beige: logo + título + flecha atrás + X -->
+    <div class="modal-header">
+      <div class="loop-icon" aria-hidden="true">
+        <img src="assets/isotipo_oscuro.png" alt="">
+      </div>
+
+      <h2 class="modal-title">Inicia sesión</h2>
+
+      <button class="modal-back" aria-label="Volver">
+        <svg viewBox="0 0 25 36" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4 L6 18 L20 32" stroke="#6CB27B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </button>
+
+      <button class="modal-close" aria-label="Cerrar">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 6 L24 24 M24 6 L6 24" stroke="#6CB27B" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cuerpo verde azulado -->
+    <div class="modal-body">
+
+      <!-- Paso 1: escoge tu rol -->
+      <div class="modal-step modal-step-1 active">
+        <h3 class="modal-subtitle">Escoge tu rol</h3>
+        <div class="role-buttons">
+          <button class="role-btn" data-role="estudiante">Estudiante</button>
+          <button class="role-btn" data-role="docente">Docente</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: formulario -->
+      <div class="modal-step modal-step-2">
+        <h3 class="modal-subtitle role-title">Estudiante</h3>
+        <form class="login-form">
+          <label>
+            Correo electrónico
+            <input type="email" id="email-input" placeholder="correo@ejemplo.com" autocomplete="off">
+          </label>
+          <label>
+            Contraseña
+            <input type="password" id="password-input" placeholder="••••••••" autocomplete="off">
+          </label>
+          <button type="submit" class="ingresar-btn">Ingresar</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

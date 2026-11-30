@@ -1,0 +1,602 @@
+/* =========================================================
+   LOOP — sitio público (coordenadas exactas Figma 1440×5906)
+   ========================================================= */
+
+:root {
+  --verde-oscuro: #143A1E;
+  --crema:        #FFFAED;
+  --turquesa:     #50E7E6;
+  --verde-azul:   #138E85;
+  --verde-medio:  #6CB27B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--verde-oscuro);
+  font-family: 'Balsamiq Sans', sans-serif;
+  color: var(--crema);
+  overflow-x: hidden;
+}
+
+/* Stage: 1440 × 5906, todo absoluto */
+.stage {
+  position: relative;
+  width: 1440px;
+  height: 5906px;
+  margin: 0 auto;
+  background: var(--verde-oscuro);
+  overflow: hidden;
+}
+
+/* ============== HERO ============== */
+.hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 731px;
+  display: block;
+  pointer-events: none;
+}
+
+/* ============== INSTRUCCIÓN ============== */
+.instruccion {
+  position: absolute;
+  top: 794px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1134px;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+/* ============== CAMINO WEB ============== */
+.camino-web {
+  position: absolute;
+  left: 107px;
+  top: 826px;
+  width: 1233px;
+  height: 877px;
+  pointer-events: none;
+}
+
+/* ============== LÍNEA AZUL SVG ============== */
+.linea-azul {
+  position: absolute;
+  left: 163px;
+  top: 877px;
+  width: 1176.5px;
+  height: 790px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============== MARCA INICIO (pequeño ovillo mint) ============== */
+#marca-inicio {
+  position: absolute;
+  width: 57px;
+  height: 51px;
+  left: 110px;
+  top: 862px;
+  z-index: 10;
+  transition: left 1.2s ease-in-out, top 1.2s ease-in-out;
+  pointer-events: none;
+}
+
+/* ============== MENU ITEMS (texto solo; outline azul menta en hover/active) ============== */
+.menu-item {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.menu-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: filter 0.2s ease;
+}
+
+/* Outline azul menta: 8 drop-shadows forman un contorno alrededor del texto PNG */
+.menu-item:hover,
+.menu-item.active {
+  transform: scale(1.08);
+}
+.menu-item:hover img,
+.menu-item.active img {
+  filter:
+    drop-shadow( 2px  0   0 #50E7E6)
+    drop-shadow(-2px  0   0 #50E7E6)
+    drop-shadow( 0    2px 0 #50E7E6)
+    drop-shadow( 0   -2px 0 #50E7E6)
+    drop-shadow( 2px  2px 0 #50E7E6)
+    drop-shadow(-2px -2px 0 #50E7E6)
+    drop-shadow( 2px -2px 0 #50E7E6)
+    drop-shadow(-2px  2px 0 #50E7E6);
+}
+
+/* Posiciones y dimensiones (Figma). Alturas respetan aspect ratio natural de cada PNG */
+.quees-menu   { left: 337px;  top: 990px;  width: 205px; height: 67px;  }
+.valores-menu { left: 759px;  top: 1212px; width: 204px; height: 60px;  }
+.mision-menu  { left: 380px;  top: 1322px; width: 182px; height: 69px;  }
+.vision-menu  { left: 641px;  top: 1534px; width: 180px; height: 72px;  }
+.inses-menu   { left: 1041px; top: 1421px; width: 168px; height: 90px;  }
+
+/* ============== DIVISOR ============== */
+.divisor {
+  position: absolute;
+  left: 0;
+  top: 1853px;
+  width: 1440px;
+  height: 12px;
+  border-top: 2px solid var(--crema);
+  border-bottom: 2px solid var(--crema);
+}
+
+/* ============== ¿QUÉ ES? ============== */
+
+.quees-titulo {
+  position: absolute;
+  left: 221px;
+  top: 2044px;
+  width: 364px;
+  height: 142px;      /* tamaño Figma */
+}
+
+.definicion {
+  position: absolute;
+  left: 661px;
+  top: 2002px;
+  width: 617px;
+  height: 324px;
+  background: rgba(217, 217, 217, 0.2);
+  border-radius: 137px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 55px;
+}
+.definicion p {
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--crema);
+  text-align: center;
+}
+.definicion strong { font-weight: 700; }
+
+/* 3 tarjetas rotadas */
+.tarjeta {
+  position: absolute;
+  z-index: 3;
+}
+.tarjeta-ciclo {
+  left: 148px;
+  top: 2381px;
+  width: 411px;
+  height: auto;
+  transform: rotate(-1.94deg);
+  transform-origin: center;
+}
+.tarjeta-reglas {
+  left: 501px;
+  top: 2459px;
+  width: 415px;
+  height: auto;
+  transform: rotate(2.74deg);
+  transform-origin: center;
+}
+.tarjeta-grupo {
+  left: 877px;
+  top: 2384px;
+  width: 414px;
+  height: auto;
+  transform: rotate(-2.56deg);
+  transform-origin: center;
+}
+
+/* ============== MISIÓN ============== */
+
+.mision-fondo {
+  position: absolute;
+  left: 0;
+  top: 2938px;
+  width: 1440px;
+  height: 588px;
+  z-index: 1;
+}
+
+.mision-texto-wrap {
+  position: absolute;
+  left: 92px;
+  top: 3086px;
+  width: 681px;
+  z-index: 2;
+}
+.mision-texto-grande {
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.15;
+  color: var(--verde-azul);
+  margin-bottom: 36px;
+}
+.mision-texto-chico {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--verde-oscuro);
+}
+
+.mision-titulo {
+  position: absolute;
+  left: 963px;
+  top: 3116px;
+  width: 368px;
+  height: 128px;      /* tamaño Figma */
+  z-index: 2;
+}
+
+/* ============== VISIÓN ============== */
+
+.vision-fondo {
+  position: absolute;
+  left: 0;
+  top: 3594px;
+  width: 1440px;
+  height: 588px;
+  z-index: 1;
+}
+
+.vision-titulo {
+  position: absolute;
+  left: 123px;
+  top: 3772px;
+  width: 351px;
+  height: 130px;      /* tamaño Figma */
+  z-index: 2;
+}
+
+.vision-texto {
+  position: absolute;
+  left: 669px;
+  top: 3776px;
+  width: 646px;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.15;
+  color: var(--verde-azul);
+  z-index: 2;
+}
+
+/* ============== VALORES ============== */
+
+.valores-titulo {
+  position: absolute;
+  left: 506px;
+  top: 4218px;
+  width: 437px;
+  height: 123px;      /* tamaño Figma */
+}
+
+.valor-card {
+  position: absolute;
+  background: rgba(80, 231, 230, 0.6);
+  border: 5px solid var(--verde-azul);
+  border-radius: 31px;
+  box-shadow: -7px 9px 4px 0 rgba(0, 0, 0, 0.25);
+  padding: 28px 36px;
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.valor-card h3 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+.valor-card p {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.valor-card.autonomia      { left: 222px; top: 4431px; width: 406px; height: 368px; }
+.valor-card.trabajo-equipo { left: 687px; top: 4431px; width: 410px; height: 368px; }
+.valor-card.mejora-continua{ left: 331px; top: 4761px; width: 406px; height: 368px; }
+.valor-card.creatividad    { left: 807px; top: 4761px; width: 411px; height: 371px; }
+
+/* ============== REGRESAR AL MENÚ (botones) ============== */
+
+.regresar-menu {
+  position: absolute;
+  left: 1137px;
+  width: 230px;
+  height: 55px;
+  border: 4px solid var(--crema);
+  border-radius: 80px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 20px;
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.regresar-menu:hover { transform: scale(1.03); }
+
+.regresar-turquesa { background: rgba(80, 231, 230, 0.2); }
+.regresar-turquesa:hover { background: rgba(80, 231, 230, 0.45); }
+
+.regresar-verde { background: var(--verde-azul); }
+.regresar-verde:hover { background: #0e736b; }
+
+/* ============== INICIAR SESIÓN BOTTOM ============== */
+
+.aqui-comienza {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 5335px;
+  width: 646px;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--crema);
+}
+
+.inses-grande {
+  position: absolute;
+  left: 50%;
+  margin-left: -157px;              /* centra 314px */
+  top: 5450px;
+  width: 314px;
+  height: 175px;                    /* según Figma */
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.inses-grande img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: filter 0.2s ease;
+}
+.inses-grande .act { display: none; }   /* ya no se usa */
+.inses-grande:hover { transform: scale(1.06); }
+.inses-grande:hover img {
+  filter:
+    drop-shadow( 2px  0   0 #50E7E6)
+    drop-shadow(-2px  0   0 #50E7E6)
+    drop-shadow( 0    2px 0 #50E7E6)
+    drop-shadow( 0   -2px 0 #50E7E6)
+    drop-shadow( 2px  2px 0 #50E7E6)
+    drop-shadow(-2px -2px 0 #50E7E6)
+    drop-shadow( 2px -2px 0 #50E7E6)
+    drop-shadow(-2px  2px 0 #50E7E6);
+}
+
+/* ============== FOOTER ============== */
+
+.footer-cian {
+  position: absolute;
+  left: 0;
+  top: 5802px;
+  width: 1440px;
+  height: 104px;
+  background: var(--turquesa);
+  display: flex;
+  align-items: center;
+  padding: 0 69px;
+}
+.footer-left {
+  flex: 1;
+  color: var(--crema);
+  font-size: 16px;
+}
+.footer-right {
+  color: var(--crema);
+  font-size: 16px;
+  text-align: right;
+}
+
+/* ============== MODAL LOGIN (Figma 332:71) ============== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 58, 30, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+
+/* El contenedor: 1141 × 655 según Figma */
+.modal-box {
+  position: relative;
+  width: min(1141px, 95vw);
+  max-height: 90vh;
+  aspect-ratio: 1141 / 655;
+  background: rgba(19, 142, 133, 0.55);
+  border: 10px solid var(--crema);
+  border-radius: 105px;
+  box-shadow: 6px 10px 4px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Cabecera beige ---------- */
+.modal-header {
+  position: relative;
+  flex: 0 0 auto;
+  height: 147px;
+  background: var(--crema);
+  /* Esquinas superiores redondeadas, inferiores planas (pegadas al verde) */
+  border-radius: 95px 95px 0 0;
+  display: flex;
+  align-items: center;
+  padding: 0 44px 0 88px;
+}
+
+.loop-icon {
+  width: 67px;
+  height: 63px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loop-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+.modal-title {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+  margin-left: 32px;
+  flex: 1;
+}
+
+.modal-back,
+.modal-close {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+.modal-back:hover,
+.modal-close:hover { transform: scale(1.1); }
+
+.modal-back  { width: 25px; height: 36px; margin-right: 44px; }
+.modal-close { width: 30px; height: 30px; }
+
+.modal-back svg,
+.modal-close svg { width: 100%; height: 100%; }
+
+/* En paso 1, la flecha "volver" no tiene sentido → la escondemos */
+.modal-step-1-active .modal-back { visibility: hidden; }
+
+/* ---------- Cuerpo verde azulado ---------- */
+.modal-body {
+  flex: 1 1 auto;
+  padding: 50px 88px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.modal-step { display: none; }
+.modal-step.active { display: block; }
+
+.modal-subtitle {
+  text-align: center;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--crema);
+  margin-bottom: 50px;
+}
+
+/* ---------- Paso 1: escoge tu rol ---------- */
+.role-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.role-btn {
+  flex: 1;
+  max-width: 476px;
+  height: 141px;
+  border: 4px solid var(--crema);
+  border-radius: 105px;
+  background: rgba(80, 231, 230, 0.6);
+  box-shadow: inset 5px 9px 7.5px 1px var(--crema);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 30px;
+  color: var(--crema);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.role-btn:hover {
+  transform: scale(1.03);
+  background: rgba(80, 231, 230, 0.85);
+}
+
+/* ---------- Paso 2: formulario ---------- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--crema);
+}
+.login-form input {
+  padding: 14px 22px;
+  border: 3px solid var(--crema);
+  border-radius: 40px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 18px;
+  background: rgba(255, 250, 237, 0.9);
+  color: var(--verde-oscuro);
+}
+.login-form input:focus {
+  outline: none;
+  background: var(--crema);
+}
+.ingresar-btn {
+  margin-top: 16px;
+  align-self: center;
+  width: 60%;
+  max-width: 476px;
+  height: 76px;
+  background: rgba(80, 231, 230, 0.6);
+  color: var(--crema);
+  border: 4px solid var(--crema);
+  border-radius: 105px;
+  box-shadow: inset 5px 9px 7.5px 1px var(--crema);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.ingresar-btn:hover {
+  transform: scale(1.03);
+  background: rgba(80, 231, 230, 0.85);
+}

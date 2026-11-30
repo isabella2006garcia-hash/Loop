@@ -1,0 +1,446 @@
+/* =========================================================
+   LOOP — Portal de estudiantes · Pantalla INICIO
+   ========================================================= */
+
+:root {
+  --verde-oscuro: #143A1E;
+  --crema:        #FFFAED;
+  --turquesa:     #50E7E6;
+  --verde-azul:   #138E85;
+  --verde-medio:  #76B683;
+  --verde-char:   #184F22;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--crema);
+  font-family: 'Balsamiq Sans', sans-serif;
+  color: var(--verde-oscuro);
+  overflow-x: hidden;
+}
+
+.pe-stage {
+  position: relative;
+  width: 1440px;
+  height: 946px;
+  margin: 0 auto;
+  background: var(--crema);
+  overflow: hidden;
+}
+
+/* ============== HEADER ============== */
+
+.pe-header {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 91px;
+  z-index: 50;
+}
+
+.pe-header-bar {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 1430px;
+  height: 91px;
+  display: block;
+  pointer-events: none;
+}
+
+/* Nav absolutamente posicionada a Figma */
+.pe-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 91px;
+  z-index: 60;
+}
+
+.pe-nav-link {
+  position: absolute;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 16px;
+  color: var(--verde-azul);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pe-nav-link:hover { transform: scale(1.05); }
+
+/* Inicio: pill verde medio con borde crema (coords Figma 161:22) */
+.pe-nav-inicio {
+  left: 899.44px;
+  top: 32.15px;
+  width: 105.136px;
+  height: 29.97px;
+  background: var(--verde-medio);
+  border: 4px solid var(--crema);
+  border-radius: 80px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  color: var(--crema);
+  text-decoration: underline;
+  box-sizing: border-box;
+}
+.pe-nav-inicio:hover {
+  transform: scale(1.05);
+  background: #6ba576;
+}
+
+/* Equipo y El hilo: texto suelto, color verde azul */
+.pe-nav-equipo {
+  left: 1024px;      /* 1113.5 - 179/2 */
+  top: 37px;
+  width: 179px;
+  height: 20px;
+}
+.pe-nav-hilo {
+  left: 1164px;      /* 1254 - 180/2 */
+  top: 37px;
+  width: 180px;
+  height: 20px;
+}
+
+/* ============== TABLERO ============== */
+
+.pe-tablero-wrap {
+  position: absolute;
+  left: 0;
+  top: 97px;
+  width: 1440px;
+  height: 685px;
+}
+
+.pe-tablero {
+  position: absolute;
+  left: 45px;
+  top: 1px; /* top=98 absoluto, -97 del wrap */
+  width: 885px;
+  height: 684px;
+  animation: pe-tablero-in 0.6s ease-out both;
+}
+
+/* Camino azul entre personajes (Figma 338:98) */
+.pe-camino {
+  position: absolute;
+  left: 194px;
+  top: 94px;              /* 191 - 97 wrap */
+  width: 663px;
+  height: 387px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  animation: pe-fade-in 0.6s ease-out 0.3s both;
+  z-index: 1;
+}
+.pe-camino img {
+  position: absolute;
+  left: -19.61%;
+  top: -21.24%;
+  width: 130.77%;
+  height: 173.24%;
+  display: block;
+}
+
+/* ============== PERSONAJES ============== */
+
+.pe-char {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center bottom;
+  z-index: 3;            /* por encima del camino (z-index: 1) */
+}
+
+/* Posiciones (Figma top menos 97 del wrap) y alturas respetan aspect ratio natural */
+.pe-brujula {
+  left: 115px;
+  top: 80px;             /* 177 - 97 */
+  width: 235px;
+  height: auto;          /* natural 0.84 ratio → ~280 */
+  animation: pe-char-in 0.6s ease-out 0.4s both,
+             pe-brujula-saluda 3s ease-in-out 1.6s infinite;
+}
+.pe-hipotesis {
+  left: 313px;
+  top: 94px;             /* 191 - 97 */
+  width: 143px;
+  height: auto;
+  z-index: 3;
+  animation: pe-char-in 0.5s ease-out 0.7s both,
+             pe-hipotesis-wiggle 4s ease-in-out 2.5s infinite;
+}
+.pe-tache {
+  left: 477px;
+  top: 84px;             /* 181 - 97 */
+  width: 166px;
+  height: auto;
+  animation: pe-char-in 0.6s ease-out 0.55s both,
+             pe-tache-bob 3.5s ease-in-out 2.2s infinite;
+}
+.pe-lupa {
+  left: 282px;
+  top: 309px;            /* 406 - 97 */
+  width: 210px;
+  height: auto;
+  animation: pe-char-in 0.6s ease-out 0.7s both,
+             pe-lupa-guina 4s ease-in-out 2.4s infinite;
+}
+.pe-bandera {
+  left: 628px;
+  top: 289px;            /* 386 - 97 */
+  width: 222px;
+  height: auto;
+  animation: pe-char-in 0.6s ease-out 0.85s both,
+             pe-bandera-ondea 3s ease-in-out 2s infinite;
+}
+
+/* ============== NOTA AMARILLA ============== */
+
+.pe-nota {
+  position: absolute;
+  left: 697px;
+  top: 112px;
+  width: 140px;
+  height: 132px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transform: rotate(11.48deg);
+  transform-origin: center;
+  opacity: 0;
+  z-index: 6;
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.3));
+  transition: filter 0.2s ease;
+  animation: pe-nota-in 0.5s ease-out 1.0s both,
+             pe-nota-wiggle 3.2s ease-in-out 2.5s infinite;
+}
+/* IMPORTANTE: el hover NO cambia la lista de animaciones,
+   solo refuerza la sombra y cambia el PNG. Así la nota
+   nunca se oculta y el wiggle sigue corriendo.          */
+.pe-nota:hover {
+  filter: drop-shadow(4px 8px 7px rgba(0, 0, 0, 0.5));
+}
+
+.pe-nota-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+.pe-nota-activa { opacity: 0; }
+.pe-nota:hover .pe-nota-inactiva { opacity: 0; }
+.pe-nota:hover .pe-nota-activa   { opacity: 1; }
+
+.pe-nota-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  text-align: center;
+  font-family: 'Balsamiq Sans', sans-serif;  /* button NO hereda por default */
+  font-size: 19px;
+  font-weight: 400;
+  color: rgba(68, 25, 8, 0.85);
+  pointer-events: none;
+  line-height: 1.1;
+}
+
+/* ============== BOCADILLO ============== */
+
+.pe-bocadillo {
+  position: absolute;
+  left: 847px;
+  top: 181px;
+  width: 470px;
+  height: 247px;
+  z-index: 10;
+  opacity: 0;
+  transform: scale(0.85) translateX(-15px);
+  /* Aparece con delay 1s después de carga */
+  animation: pe-bocadillo-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.0s forwards;
+}
+.pe-bocadillo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pe-bocadillo-text {
+  position: absolute;
+  top: 50%;
+  left: 65%;           /* Figma: texto centrado en x=1153 → 306/470 = 65% */
+  transform: translate(-50%, -50%);
+  width: 258px;
+  text-align: center;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 20px;
+  color: var(--verde-char);
+  line-height: 1.25;
+}
+
+/* ============== TABS DEBAJO DEL TABLERO ============== */
+/* Borde superior de las pestañas coincide con borde inferior del tablero (y=782) */
+
+.pe-tabs {
+  position: absolute;
+  left: 0;
+  top: 779px;             /* 3px de solape hacia arriba */
+  width: 1440px;
+  height: 56px;
+  z-index: 8;
+}
+.pe-tab {
+  position: absolute;
+  top: 0;
+  width: 114px;
+  height: 56px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.pe-tab img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.pe-tab:hover { transform: translateY(-3px) scale(1.04); }
+
+/* Posiciones Figma */
+.pe-tab:nth-child(1) { left: 479px; }    /* Inicio */
+.pe-tab:nth-child(2) { left: 607px; }    /* Equipo */
+.pe-tab:nth-child(3) { left: 736px; }    /* El hilo */
+
+/* La tab activa no se puede clickear (ya estás ahí) */
+.pe-tab-active { pointer-events: none; cursor: default; }
+.pe-tab-active:hover { transform: none; }
+
+/* ============== FOOTER ============== */
+
+.pe-footer {
+  position: absolute;
+  left: -44px;
+  top: 842px;
+  width: 1528px;
+  height: 104px;
+  background: var(--turquesa);
+  display: flex;
+  align-items: center;
+  padding: 0 92px;
+}
+.pe-footer-left {
+  flex: 1;
+  color: var(--crema);
+  font-size: 16px;
+}
+.pe-footer-right {
+  color: var(--crema);
+  font-size: 16px;
+  text-align: right;
+}
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+
+/* --- Entradas --- */
+
+@keyframes pe-tablero-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+@keyframes pe-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pe-char-in {
+  from { opacity: 0; transform: translateY(-30px) scale(0.85); }
+  to   { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+@keyframes pe-nota-in {
+  from { opacity: 0; transform: rotate(11.48deg) scale(0.6); }
+  to   { opacity: 1; transform: rotate(11.48deg) scale(1);   }
+}
+
+@keyframes pe-bocadillo-in {
+  from { opacity: 0; transform: scale(0.85) translateX(-15px); }
+  to   { opacity: 1; transform: scale(1)    translateX(0);     }
+}
+
+/* --- Idle de personajes --- */
+
+/* Brújula (Rumbo): saluda balanceándose */
+@keyframes pe-brujula-saluda {
+  0%, 100% { transform: rotate(-4deg); }
+  25%      { transform: rotate(2deg);  }
+  50%      { transform: rotate(5deg);  }
+  75%      { transform: rotate(0deg);  }
+}
+
+/* Lupa (Mira): guiña con un leve "parpadeo" de escala vertical + cabeceo */
+@keyframes pe-lupa-guina {
+  0%, 90%, 100% { transform: rotate(0deg) scaleY(1);     }
+  44%           { transform: rotate(-3deg) scaleY(1);    }
+  48%           { transform: rotate(-3deg) scaleY(0.88); }
+  52%           { transform: rotate(-3deg) scaleY(1);    }
+  70%           { transform: rotate(0deg)  scaleY(1);    }
+}
+
+/* Tache (Marca): bob suave */
+@keyframes pe-tache-bob {
+  0%, 100% { transform: translateY(0)    rotate(0deg); }
+  50%      { transform: translateY(-8px) rotate(-1.5deg); }
+}
+
+/* Bandera (Meta): ondea */
+@keyframes pe-bandera-ondea {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(3deg);  }
+}
+
+/* Hipótesis: wiggle sutil */
+/* ---- CLICKEABLE: la nota rosa Hipótesis lleva a la pantalla de registro ---- */
+.pe-hipotesis {
+  cursor: pointer;
+  pointer-events: auto;        /* anula el "none" heredado de .pe-char */
+}
+.pe-hipotesis:hover {
+  animation-play-state: paused;
+  transform: scale(1.12);
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+@keyframes pe-hipotesis-wiggle {
+  0%, 100%     { transform: rotate(0deg);  }
+  25%          { transform: rotate(-2deg); }
+  75%          { transform: rotate(2deg);  }
+}
+
+/* --- Nota: wiggle invitando al click --- */
+@keyframes pe-nota-wiggle {
+  0%, 100% { transform: rotate(11.48deg) scale(1);    }
+  20%      { transform: rotate(15deg)    scale(1.04); }
+  40%      { transform: rotate(8deg)     scale(1.02); }
+  60%      { transform: rotate(14deg)    scale(1.05); }
+  80%      { transform: rotate(10deg)    scale(1);    }
+}

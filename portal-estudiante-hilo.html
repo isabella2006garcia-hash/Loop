@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · El hilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-estudiante-hilo.css">
+</head>
+<body>
+
+<div class="pl-stage">
+
+  <!-- ============== FONDO: laberinto sobre verde oscuro ============== -->
+  <img src="assets/hilo/laberinto_1.png" class="pl-laberinto" alt="">
+
+  <!-- ============== HEADER ============== -->
+  <header class="pl-header">
+    <img src="assets/portal/header_bar.png" class="pl-header-bar" alt="Portal estudiante">
+
+    <nav class="pl-nav">
+      <a href="portal-estudiante.html" class="pl-nav-link pl-nav-inicio">Inicio</a>
+      <a href="portal-estudiante-registro.html" class="pl-nav-link pl-nav-equipo">Equipo</a>
+      <a href="#" class="pl-nav-link pl-nav-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== TABLERO (incluye título baked-in) ============== -->
+  <div class="pl-tablero-wrap">
+    <img src="assets/hilo/tablero_hilo.png" class="pl-tablero" alt="">
+
+    <!-- Contenedor donde viven las evidencias (polaroids) -->
+    <div class="pl-polaroids" id="pl-polaroids"></div>
+
+    <!-- Banco polaroid: botón para crear nueva evidencia -->
+    <button class="pl-banco" id="pl-banco" aria-label="Agregar nueva evidencia">
+      <img src="assets/hilo/banco_polaroid.png" alt="">
+    </button>
+
+    <!-- Tabs en la parte inferior derecha del tablero -->
+    <div class="pl-tabs">
+      <a href="portal-estudiante.html" class="pl-tab pl-tab-inicio">
+        <img src="assets/hilo/pestana_inicio.png" alt="Inicio">
+      </a>
+      <a href="portal-estudiante-registro.html" class="pl-tab pl-tab-equipo">
+        <img src="assets/hilo/pestana_equipo.png" alt="Equipo">
+      </a>
+      <a href="#" class="pl-tab pl-tab-hilo">
+        <img src="assets/hilo/pestana_hilo_activa.png" alt="El hilo">
+      </a>
+    </div>
+  </div>
+
+  <!-- ============== MODAL ============== -->
+  <div class="pl-modal-backdrop" id="pl-modal-backdrop" hidden>
+    <div class="pl-modal" role="dialog" aria-modal="true" aria-labelledby="pl-modal-title">
+
+      <div class="pl-modal-header">
+        <h2 class="pl-modal-title" id="pl-modal-title">Nueva evidencia</h2>
+        <button class="pl-modal-close" id="pl-modal-close" aria-label="Cerrar">
+          <svg viewBox="0 0 28 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 2 L25 24 M25 2 L3 24"
+                  stroke="#FFFAED" stroke-width="3.5"
+                  stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="pl-modal-body">
+
+        <!-- Área de foto -->
+        <div class="pl-modal-foto-area">
+          <label class="pl-modal-foto-label" id="pl-modal-foto-label">
+            <div class="pl-modal-foto-preview" id="pl-modal-foto-preview">
+              <div class="pl-modal-foto-placeholder">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 12 L6 40 Q6 42 8 42 L40 42 Q42 42 42 40 L42 16 Q42 14 40 14 L28 14 L24 10 L10 10 Q6 10 6 12 Z" fill="none" stroke="#138E85" stroke-width="2.5" stroke-linejoin="round"/>
+                  <circle cx="24" cy="28" r="7" fill="none" stroke="#138E85" stroke-width="2.5"/>
+                </svg>
+                <span>Click para subir una foto</span>
+              </div>
+            </div>
+            <input type="file" id="pl-modal-foto-input" accept="image/*" hidden>
+          </label>
+        </div>
+
+        <!-- Título -->
+        <label class="pl-modal-field">
+          <span>Título</span>
+          <input type="text" id="pl-modal-titulo" maxlength="60"
+                 placeholder="Ej. Lámina 1 en proceso de secado"
+                 autocomplete="off">
+        </label>
+
+        <!-- Descripción -->
+        <label class="pl-modal-field">
+          <span>Descripción, observaciones o anotaciones</span>
+          <textarea id="pl-modal-descripcion" maxlength="600"
+                    placeholder="¿Qué observaron? ¿Cómo fue el proceso? ¿Qué llamó la atención?"></textarea>
+        </label>
+
+        <div class="pl-modal-actions">
+          <button class="pl-modal-cancel" id="pl-modal-cancel">Cancelar</button>
+          <button class="pl-modal-save"   id="pl-modal-save">Guardar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <div class="pl-footer">
+    <p class="pl-footer-left">Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García</p>
+    <p class="pl-footer-right">Universidad del Norte &nbsp;&nbsp; 2026</p>
+  </div>
+
+</div>
+
+<script src="portal-estudiante-hilo.js"></script>
+</body>
+</html>

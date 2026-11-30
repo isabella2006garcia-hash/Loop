@@ -1,0 +1,48 @@
+LOOP — Sitio web
+=================
+Sustentación proyecto de grado · 30 noviembre 2026
+
+CÓMO USAR:
+Doble click a index.html — no se necesita servidor.
+
+Para pantalla completa:
+F11 en Chrome.
+
+PANTALLAS INCLUIDAS:
+
+Público / estudiante:
+- index.html ........................ Página principal
+- portal-estudiante.html ............ Portal estudiante · Inicio
+- portal-estudiante-registro.html ... Portal estudiante · Registra tu equipo
+- portal-estudiante-avatar.html ..... Portal estudiante · Avatar + stickers
+- portal-estudiante-hipotesis.html .. Portal estudiante · Tablero de hipótesis
+- portal-estudiante-hilo.html ....... Portal estudiante · Hilo de evidencias
+
+Docente:
+- portal-docente.html ............... Modelo Loop (guía de metodología)
+- portal-docente-qhs.html ........... ¿Qué hago si...? (5 notas + modal)
+- portal-docente-hilo.html .......... El hilo (vista profesor del progreso)
+
+Utilidad:
+- reset.html ........................ Borra localStorage
+
+NUEVO EN ESTA ENTREGA:
+portal-docente-hilo.html — la pantalla "El hilo" vista profesor:
+  · Selector de grupos arriba del tablero (4 grupos mock)
+  · Tablero de corcho estilo Figma con ovillo rosa
+  · Cada grupo tiene sus notas (hipótesis, pasos, conclusiones),
+    sus polaroids (láminas en distintos estados) y observaciones
+    manuscritas, todo clavado con chinches rosas
+  · El grupo seleccionado se guarda en localStorage
+  · Grupos de ejemplo:
+      Mandalas (Sesión 2, ronda 1)
+      Ingeniosas (Sesión 3, comparando rondas)
+      Pasta Natural (Sesión 1, planteando)
+      BioLab (Sesión 4, aplicando)
+
+TIPOGRAFÍA:
+Toda la tipografía Chewy fue reemplazada por Balsamiq Sans
+(que es la tipografía oficial de Loop). Afecta a portal-docente
+y portal-docente-qhs — el portal estudiante ya usaba solo
+Balsamiq Sans.
+

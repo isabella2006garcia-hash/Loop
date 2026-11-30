@@ -1,0 +1,452 @@
+/* =========================================================
+   LOOP — Portal estudiante · Pantalla REGISTRO DE EQUIPO
+   ========================================================= */
+
+:root {
+  --verde-oscuro: #143A1E;
+  --crema:        #FFFAED;
+  --turquesa:     #50E7E6;
+  --verde-azul:   #138E85;
+  --verde-medio:  #76B683;
+  --verde-char:   #184F22;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--crema);
+  font-family: 'Balsamiq Sans', sans-serif;
+  color: var(--verde-oscuro);
+  overflow-x: hidden;
+}
+
+.pr-stage {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  margin: 0 auto;
+  background: var(--crema);
+  overflow: hidden;
+}
+
+/* ============== LABERINTO DE FONDO ============== */
+
+.pr-laberinto {
+  position: absolute;
+  left: 0;
+  top: 91px;
+  width: 1440px;
+  height: auto;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============== HEADER ============== */
+
+.pr-header {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 91px;
+  z-index: 50;
+}
+
+.pr-header-bar {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 1430px;
+  height: 91px;
+  display: block;
+  pointer-events: none;
+}
+
+.pr-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 91px;
+  z-index: 60;
+}
+
+.pr-nav-link {
+  position: absolute;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 16px;
+  color: var(--verde-azul);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pr-nav-link:hover { transform: scale(1.05); }
+
+/* Inicio: texto suelto */
+.pr-nav-inicio {
+  left: 862px;         /* 952 - 180/2 */
+  top: 38px;
+  width: 180px;
+  height: 20px;
+}
+
+/* Equipo: pill verde medio con borde crema — ACTIVO en esta pantalla */
+.pr-nav-equipo {
+  left: 1062px;
+  top: 32px;
+  width: 105.136px;
+  height: 29.97px;
+  background: var(--verde-medio);
+  border: 4px solid var(--crema);
+  border-radius: 80px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  color: var(--crema);
+  text-decoration: underline;
+  box-sizing: border-box;
+}
+.pr-nav-equipo:hover {
+  transform: scale(1.05);
+  background: #6ba576;
+}
+
+/* El hilo: texto suelto */
+.pr-nav-hilo {
+  left: 1164px;        /* 1254 - 180/2 */
+  top: 37px;
+  width: 180px;
+  height: 20px;
+}
+
+/* ============== TÍTULO ============== */
+
+.pr-titulo {
+  position: absolute;
+  left: 50%;
+  top: 140px;
+  transform: translateX(-50%);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--verde-char);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 10;
+  animation: pr-fade-down 0.6s ease-out both;
+}
+
+/* ============== GRID DE NOTAS ============== */
+
+.pr-grid {
+  position: absolute;
+  left: 0;
+  top: 220px;
+  width: 1440px;
+  height: 720px;
+  z-index: 5;
+}
+
+.pr-nota {
+  position: absolute;
+  width: 320px;
+  height: 315px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: center;
+  /* OJO: NO poner filter aquí — duplicaría el texto.
+     El filter va sobre .pr-nota-img solamente.             */
+  transition: transform 0.25s cubic-bezier(0.34, 1.26, 0.64, 1);
+  opacity: 0;
+  animation: pr-nota-in 0.5s ease-out forwards;
+}
+
+/* Rotaciones ligeras para dar vida al mural */
+.pr-nota-1 { left:  110px; top:   0px; --base-rot: -3deg;  animation-delay: 0.10s; }
+.pr-nota-2 { left:  560px; top:   0px; --base-rot:  2deg;  animation-delay: 0.18s; }
+.pr-nota-3 { left: 1010px; top:   0px; --base-rot: -2deg;  animation-delay: 0.26s; }
+.pr-nota-4 { left:  110px; top: 370px; --base-rot:  3deg;  animation-delay: 0.34s; }
+.pr-nota-5 { left:  560px; top: 370px; --base-rot: -2deg;  animation-delay: 0.42s; }
+.pr-nota-6 { left: 1010px; top: 370px; --base-rot:  2deg;  animation-delay: 0.50s; }
+
+.pr-nota-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+  /* La sombra base ya viene baked en el PNG */
+  transition: filter 0.25s ease;
+}
+
+.pr-nota-content {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Según Figma: bloque "Equipo N / Líder" centrado hacia arriba
+   (tercio superior), y "Soy de este equipo" por debajo del centro. */
+.pr-nota-titulo {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  transform: translate(-50%, -50%);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 20px;
+  color: #000;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pr-nota-titulo strong { font-weight: 700; display: block; }
+
+.pr-nota-cta {
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  transform: translate(-50%, -50%);
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--crema);
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* ============== HOVER: movimiento + outline blanco ============== */
+/* El movimiento (transform) va en el button → mueve texto + imagen juntos.
+   El outline (filter) va solo en la imagen → no toca el texto, no lo duplica.
+   El outline sigue la silueta real del PNG con 4 drop-shadow de 0 blur. */
+
+.pr-nota:hover {
+  transform: translateY(-8px) scale(1.04);
+}
+
+.pr-nota:hover .pr-nota-img {
+  filter:
+    /* 8 direcciones de outline blanco a 2px para una silueta limpia */
+    drop-shadow( 2px   0    0 #ffffff)
+    drop-shadow(-2px   0    0 #ffffff)
+    drop-shadow( 0     2px  0 #ffffff)
+    drop-shadow( 0    -2px  0 #ffffff)
+    drop-shadow( 1.5px 1.5px 0 #ffffff)
+    drop-shadow(-1.5px 1.5px 0 #ffffff)
+    drop-shadow( 1.5px -1.5px 0 #ffffff)
+    drop-shadow(-1.5px -1.5px 0 #ffffff)
+    /* halo oscuro suave detrás para que el blanco contraste contra la nota */
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.pr-nota:active {
+  transform: translateY(-4px) scale(1.02);
+  transition-duration: 0.08s;
+}
+
+/* ============== FOOTER ============== */
+
+.pr-footer {
+  position: absolute;
+  left: -44px;
+  top: 920px;
+  width: 1528px;
+  height: 104px;
+  background: var(--turquesa);
+  display: flex;
+  align-items: center;
+  padding: 0 92px;
+  z-index: 20;
+}
+.pr-footer-left {
+  flex: 1;
+  color: var(--crema);
+  font-size: 16px;
+}
+.pr-footer-right {
+  color: var(--crema);
+  font-size: 16px;
+  text-align: right;
+}
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+
+@keyframes pr-fade-down {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to   { opacity: 1; transform: translate(-50%, 0);     }
+}
+
+@keyframes pr-nota-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+
+/* =========================================================
+   MODAL DE REGISTRO
+   ========================================================= */
+
+.pr-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 58, 30, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pr-backdrop-in 0.25s ease-out both;
+}
+.pr-modal-backdrop[hidden] { display: none; }
+
+.pr-modal {
+  position: relative;
+  width: 1055px;
+  height: 602px;
+  background: rgba(255, 250, 237, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 10px solid var(--verde-azul);
+  border-radius: 105px;
+  box-shadow: 6px 10px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: pr-modal-in 0.35s cubic-bezier(0.34, 1.26, 0.64, 1) both;
+}
+
+/* Cabecera turquesa */
+.pr-modal-header {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 128px;
+  background: var(--verde-azul);
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  gap: 24px;
+}
+
+.pr-modal-logo {
+  width: 67px;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.pr-modal-title {
+  flex: 1;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--crema);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.pr-modal-close {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+.pr-modal-close:hover { transform: scale(1.15) rotate(90deg); }
+.pr-modal-close svg { width: 100%; height: 100%; }
+
+/* Cuerpo */
+.pr-modal-body {
+  position: absolute;
+  left: 0;
+  top: 128px;
+  width: 100%;
+  height: calc(100% - 128px);
+  padding: 50px 110px 0;
+  text-align: left;
+}
+
+.pr-modal-h1 {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--verde-char);
+  line-height: 1.15;
+  margin: 0 0 14px 0;
+}
+
+.pr-modal-h2 {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 24px;
+  color: var(--verde-char);
+  line-height: 1.25;
+  margin: 0 0 40px 0;
+}
+
+.pr-modal-input {
+  width: 100%;
+  height: 108px;
+  background: var(--input-bg, #CA9877);     /* se setea por JS según equipo */
+  border: 4px solid rgba(19, 142, 133, 0.2);
+  border-radius: 105px;
+  padding: 0 60px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 24px;
+  color: var(--crema);
+  outline: none;
+  transition: background 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+.pr-modal-input::placeholder {
+  color: var(--crema);
+  opacity: 0.65;
+}
+.pr-modal-input:focus {
+  border-color: var(--verde-azul);
+}
+
+.pr-modal-finalizar {
+  display: block;
+  margin: 28px auto 0;
+  width: 327px;
+  height: 62px;
+  background: rgba(19, 142, 133, 0.76);
+  box-shadow: inset 5px 9px 7.5px 1px rgba(80, 231, 230, 0.2);
+  border: none;
+  border-radius: 105px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 20px;
+  color: var(--crema);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.pr-modal-finalizar:hover {
+  transform: scale(1.04);
+  background: rgba(19, 142, 133, 0.9);
+}
+.pr-modal-finalizar:active { transform: scale(0.98); }
+
+/* Animaciones del modal */
+@keyframes pr-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pr-modal-in {
+  from { opacity: 0; transform: scale(0.9) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0);    }
+}
+
+/* Mientras el modal esté abierto, el grid de notas se queda quieto */
+.pr-modal-backdrop:not([hidden]) ~ * .pr-nota { pointer-events: none; }

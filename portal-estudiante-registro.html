@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · Registra tu equipo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-estudiante-registro.css">
+</head>
+<body>
+
+<div class="pr-stage">
+
+  <!-- ============== LABERINTO DE FONDO ============== -->
+  <img src="assets/equipo/Laberinto_verde_1.png" class="pr-laberinto" alt="">
+
+  <!-- ============== HEADER ============== -->
+  <header class="pr-header">
+    <img src="assets/portal/header_bar.png" class="pr-header-bar" alt="Portal estudiante">
+
+    <nav class="pr-nav">
+      <a href="portal-estudiante.html" class="pr-nav-link pr-nav-inicio">Inicio</a>
+      <a href="#" class="pr-nav-link pr-nav-equipo">Equipo</a>
+      <a href="portal-estudiante-hilo.html" class="pr-nav-link pr-nav-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== TÍTULO ============== -->
+  <h1 class="pr-titulo">Selecciona la nota con el nombre del lider del equipo</h1>
+
+  <!-- ============== GRID DE NOTAS ============== -->
+  <div class="pr-grid">
+
+    <button class="pr-nota pr-nota-1" data-equipo="1" data-lider="María Pérez">
+      <img src="assets/equipo/nota1_durazno.png" class="pr-nota-img" alt="">
+        </button>
+
+    <button class="pr-nota pr-nota-2" data-equipo="2" data-lider="Laura Mercado">
+      <img src="assets/equipo/nota2_mostaza.png" class="pr-nota-img" alt="">
+        </button>
+
+    <button class="pr-nota pr-nota-3" data-equipo="3" data-lider="Miguel Ojeda">
+      <img src="assets/equipo/nota3_lima.png" class="pr-nota-img" alt="">
+        </button>
+
+    <button class="pr-nota pr-nota-4" data-equipo="4" data-lider="Martín Fernandez">
+      <img src="assets/equipo/nota4_menta.png" class="pr-nota-img" alt="">
+        </button>
+
+    <button class="pr-nota pr-nota-5" data-equipo="5" data-lider="Samuel Martínez">
+      <img src="assets/equipo/nota5_azul.png" class="pr-nota-img" alt="">
+        </button>
+
+    <button class="pr-nota pr-nota-6" data-equipo="6" data-lider="Diego Peña">
+      <img src="assets/equipo/nota6_lila.png" class="pr-nota-img" alt="">
+        </button>
+
+  </div>
+
+  <!-- ============== MODAL DE REGISTRO ============== -->
+  <div class="pr-modal-backdrop" id="pr-modal-backdrop" hidden>
+    <div class="pr-modal" role="dialog" aria-modal="true" aria-labelledby="pr-modal-title">
+
+      <!-- Cabecera turquesa -->
+      <div class="pr-modal-header">
+        <img src="assets/equipo/logo_loop_mini.png" class="pr-modal-logo" alt="">
+        <h2 class="pr-modal-title" id="pr-modal-title">Registra tu nombre en el equipo</h2>
+        <button class="pr-modal-close" id="pr-modal-close" aria-label="Cerrar">
+          <svg viewBox="0 0 28 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 2 L25 24 M25 2 L3 24"
+                  stroke="#FFFAED" stroke-width="3.5"
+                  stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo -->
+      <div class="pr-modal-body">
+        <p class="pr-modal-h1">Asegúrate de registrarte en el equipo correcto.</p>
+        <p class="pr-modal-h2">En caso de equivocarte tendrás que pedirle al docente que realice la corrección.</p>
+
+        <input
+          type="text"
+          id="pr-modal-input"
+          class="pr-modal-input"
+          placeholder='Para registrarte en el "Equipo 1" ingresa tu nombre completo'
+          autocomplete="off"
+          spellcheck="false">
+
+        <button class="pr-modal-finalizar" id="pr-modal-finalizar">Finalizar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <div class="pr-footer">
+    <p class="pr-footer-left">Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García</p>
+    <p class="pr-footer-right">Universidad del Norte &nbsp;&nbsp; 2026</p>
+  </div>
+
+</div>
+
+<script src="portal-estudiante-registro.js"></script>
+</body>
+</html>

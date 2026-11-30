@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · Portal docente — ¿Qué hago si...?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-docente-qhs.css">
+</head>
+<body>
+
+<div class="qhs-stage">
+
+  <!-- ============== HEADER ============== -->
+  <header class="qhs-header">
+    <div class="qhs-header-bar"></div>
+
+    <!-- Escudo del colegio -->
+    <img src="assets/qhs/escudo_colegio.png" class="qhs-escudo" alt="IED Alexander Von Humboldt">
+
+    <!-- Separador + Logo + Portal docente -->
+    <span class="qhs-sep">|</span>
+    <img src="assets/isotipo_oscuro.png" class="qhs-logo" alt="Loop">
+    <span class="qhs-brand">Portal docente</span>
+
+    <!-- Nav derecha -->
+    <nav class="qhs-nav">
+      <a href="portal-docente.html" class="qhs-nav-link qhs-nav-inicio">Inicio</a>
+      <a href="portal-docente-qhs.html" class="qhs-nav-link qhs-nav-queHago">¿Qué hago si...?</a>
+      <a href="#" class="qhs-nav-link qhs-nav-hilo" data-target="el-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== TÍTULO ============== -->
+  <h1 class="qhs-titulo">Recomendaciones para la práctica:</h1>
+
+  <!-- ============== TABLERO DE 5 NOTAS ============== -->
+  <div class="qhs-tablero">
+
+    <!-- Fila 1: 3 notas arriba -->
+    <button class="qhs-nota qhs-nota-acompanar" data-key="acompanar">
+      <img src="assets/qhs/nota_acompanar.png" alt="Si tienes dudas de cómo acompañar la exploración">
+    </button>
+
+    <button class="qhs-nota qhs-nota-mezcla" data-key="mezcla">
+      <img src="assets/qhs/nota_mezcla.png" alt="Si tienes dudas de cómo guiar durante la preparación de la mezcla">
+    </button>
+
+    <button class="qhs-nota qhs-nota-secado" data-key="secado">
+      <img src="assets/qhs/nota_secado.png" alt="Si tienes dudas del proceso de secado y resultados">
+    </button>
+
+    <!-- Fila 2: 2 notas abajo centradas -->
+    <button class="qhs-nota qhs-nota-armado" data-key="armado">
+      <img src="assets/qhs/nota_armado.png" alt="Si tienes dudas del proceso de armado del contenedor">
+    </button>
+
+    <button class="qhs-nota qhs-nota-seguridad" data-key="seguridad">
+      <img src="assets/qhs/nota_seguridad.png" alt="Si tienes dudas de seguridad y organización">
+    </button>
+
+  </div>
+
+  <!-- ============== MODAL ============== -->
+  <div class="qhs-modal-backdrop" id="qhs-modal-backdrop" aria-hidden="true">
+    <div class="qhs-modal" role="dialog" aria-modal="true" aria-labelledby="qhs-modal-title">
+      <button class="qhs-modal-close" id="qhs-modal-close" aria-label="Cerrar">×</button>
+      <div class="qhs-modal-chip">¿Qué hago si...?</div>
+      <h2 class="qhs-modal-title" id="qhs-modal-title"></h2>
+      <div class="qhs-modal-body" id="qhs-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="qhs-footer">
+    <p>Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García · Universidad del Norte · 2026</p>
+  </footer>
+
+</div>
+
+<script src="portal-docente-qhs.js"></script>
+</body>
+</html>

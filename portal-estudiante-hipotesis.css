@@ -1,0 +1,494 @@
+/* =========================================================
+   LOOP — Portal estudiante · Registro de hipótesis
+   ========================================================= */
+
+:root {
+  --verde-oscuro: #143A1E;
+  --verde-super:  #053E1B;
+  --crema:        #FFFAED;
+  --turquesa:     #50E7E6;
+  --verde-azul:   #138E85;
+  --verde-medio:  #76B683;
+  --verde-char:   #184F22;
+  --amarillo-nota: #F5E1A4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--crema);
+  font-family: 'Balsamiq Sans', sans-serif;
+  color: var(--verde-oscuro);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.ph-stage {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  margin: 0 auto;
+  background: var(--crema);
+  overflow: hidden;
+}
+
+/* ============== HEADER ============== */
+
+.ph-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 91px;
+  z-index: 50;
+}
+
+.ph-header-bar {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 1430px;
+  height: 91px;
+  pointer-events: none;
+}
+
+.ph-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+}
+
+.ph-nav-link {
+  position: absolute;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 16px;
+  color: var(--verde-azul);
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+.ph-nav-link:hover { transform: scale(1.05); }
+
+/* Inicio ACTIVO (pill verde) en esta pantalla */
+.ph-nav-inicio {
+  left: 862px;
+  top: 32px;
+  width: 180px;
+  height: 29.97px;
+  background: var(--verde-medio);
+  border: 4px solid var(--crema);
+  border-radius: 80px;
+  box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+  color: var(--crema);
+  text-decoration: underline;
+}
+.ph-nav-inicio:hover { background: #6ba576; }
+
+.ph-nav-equipo { left: 1062px; top: 37px; width: 105px; height: 20px; }
+.ph-nav-hilo   { left: 1164px; top: 37px; width: 180px; height: 20px; }
+
+/* ============== INTRO: Nota rosa + texto ============== */
+
+.ph-intro {
+  position: absolute;
+  left: 48px;
+  top: 115px;
+  width: 1340px;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  z-index: 10;
+  animation: ph-fade-in 0.6s ease-out both;
+}
+
+.ph-nota-rosa {
+  width: 220px;
+  height: auto;
+  flex-shrink: 0;
+  transform: rotate(-4deg);
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+  margin-top: -5px;
+}
+
+.ph-texto-intro {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 30px;
+  color: var(--verde-super);
+  line-height: 1.3;
+  padding-top: 40px;
+  max-width: 1060px;
+}
+
+/* ============== TABLERO ============== */
+
+.ph-tablero-wrap {
+  position: absolute;
+  left: 50px;
+  top: 300px;
+  width: 766px;
+  height: 513px;
+  z-index: 5;
+  animation: ph-fade-in 0.6s ease-out 0.2s both;
+}
+
+.ph-tablero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Contenedor donde viven las notas */
+.ph-notas-container {
+  position: absolute;
+  /* Zona del corcho dentro del marco de madera */
+  left: 40px;
+  top: 30px;
+  right: 40px;
+  bottom: 90px;             /* espacio para las tabs */
+  z-index: 3;
+}
+
+/* Línea vertical ya está dibujada en el PNG, pero dejamos marcas de zona */
+
+/* ============== TABS ============== */
+
+.ph-tabs {
+  position: absolute;
+  right: 60px;
+  top: calc(100% - 3px);     /* borde superior de las pestañas = borde inferior del tablero */
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  z-index: 15;
+}
+
+.ph-tab {
+  display: block;
+  width: 114px;
+  height: 54px;
+  transition: transform 0.15s ease;
+}
+.ph-tab img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.ph-tab:hover { transform: translateY(-3px) scale(1.04); }
+.ph-tab-inicio { pointer-events: none; cursor: default; } /* ya estás en inicio */
+.ph-tab-inicio:hover { transform: none; }
+
+/* ============== BOTÓN NUEVA HIPÓTESIS ============== */
+
+.ph-nueva-btn {
+  position: absolute;
+  left: 870px;
+  top: 300px;
+  width: 326px;
+  height: 447px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 10;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.26, 0.64, 1),
+              filter 0.2s ease;
+  animation: ph-fade-in 0.6s ease-out 0.4s both;
+}
+.ph-nueva-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(3px 6px 8px rgba(0,0,0,0.2));
+  transition: filter 0.2s ease;
+}
+.ph-nueva-btn:hover { transform: scale(1.04) rotate(-1deg); }
+.ph-nueva-btn:hover img {
+  filter:
+    drop-shadow( 2px   0    0 #ffffff)
+    drop-shadow(-2px   0    0 #ffffff)
+    drop-shadow( 0     2px  0 #ffffff)
+    drop-shadow( 0    -2px  0 #ffffff)
+    drop-shadow(3px 8px 10px rgba(0,0,0,0.25));
+}
+.ph-nueva-btn:active { transform: scale(0.98); }
+
+/* Deshabilitado cuando hay 2 hipótesis */
+.ph-nueva-btn.disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.6) brightness(0.9);
+  opacity: 0.6;
+}
+.ph-nueva-btn.disabled:hover {
+  transform: none;
+}
+.ph-nueva-btn.disabled:hover img {
+  filter: drop-shadow(3px 6px 8px rgba(0,0,0,0.2));
+}
+.ph-nueva-btn.shaking {
+  animation: ph-shake 0.4s ease-in-out;
+}
+
+/* ============== NOTAS DE HIPÓTESIS ============== */
+
+.ph-nota {
+  position: absolute;
+  width: 243px;
+  height: 241px;
+  cursor: grab;
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.26, 0.64, 1);
+  filter: drop-shadow(3px 5px 6px rgba(0,0,0,0.2));
+  animation: ph-nota-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  touch-action: none;
+  z-index: 5;
+}
+.ph-nota:hover { transform: scale(1.03) rotate(1deg); z-index: 8; }
+.ph-nota.dragging {
+  cursor: grabbing;
+  transition: none;
+  transform: scale(1.05) rotate(-2deg);
+  filter: drop-shadow(5px 10px 12px rgba(0,0,0,0.3));
+  z-index: 50;
+}
+
+.ph-nota-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ph-nota-texto {
+  position: absolute;
+  left: 20px;
+  top: 55px;
+  right: 25px;
+  bottom: 30px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 15px;
+  color: #222;
+  line-height: 1.3;
+  pointer-events: none;
+  overflow: hidden;
+  text-align: left;
+  word-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+}
+
+/* ---- Botón X para eliminar ---- */
+.ph-nota-x {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  background: var(--verde-char);
+  color: var(--crema);
+  border: 2px solid var(--crema);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  opacity: 0.85;
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.ph-nota-x:hover {
+  background: #C94444;
+  transform: scale(1.2) rotate(90deg);
+  opacity: 1;
+}
+
+.ph-nota.removing {
+  animation: ph-nota-out 0.3s ease-in forwards;
+  pointer-events: none;
+}
+
+/* ============== MODAL ============== */
+
+.ph-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 58, 30, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ph-fade-in 0.25s ease-out both;
+}
+.ph-modal-backdrop[hidden] { display: none; }
+
+.ph-modal {
+  position: relative;
+  width: 720px;
+  max-width: 90vw;
+  background: var(--crema);
+  border: 8px solid var(--verde-azul);
+  border-radius: 40px;
+  box-shadow: 6px 10px 20px rgba(0,0,0,0.3);
+  overflow: hidden;
+  animation: ph-modal-in 0.35s cubic-bezier(0.34, 1.26, 0.64, 1) both;
+}
+
+.ph-modal-header {
+  background: var(--verde-azul);
+  padding: 20px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ph-modal-title {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--crema);
+  line-height: 1.1;
+  margin: 0;
+  flex: 1;
+}
+
+.ph-modal-close {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+.ph-modal-close:hover { transform: scale(1.15) rotate(90deg); }
+.ph-modal-close svg { width: 100%; height: 100%; }
+
+.ph-modal-body {
+  padding: 24px 36px 30px;
+}
+
+.ph-modal-hint {
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 16px;
+  color: var(--verde-char);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+.ph-modal-hint strong { color: var(--verde-azul); }
+
+.ph-modal-textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 16px 20px;
+  border: 3px solid rgba(19, 142, 133, 0.3);
+  border-radius: 20px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 18px;
+  color: var(--verde-char);
+  background: #FFFEF8;
+  outline: none;
+  resize: vertical;
+  line-height: 1.4;
+  transition: border-color 0.2s ease;
+}
+.ph-modal-textarea:focus {
+  border-color: var(--verde-azul);
+  box-shadow: 0 0 0 3px rgba(19, 142, 133, 0.15);
+}
+
+.ph-modal-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.ph-modal-cancel,
+.ph-modal-save {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ph-modal-cancel {
+  background: transparent;
+  color: var(--verde-azul);
+  border: 2px solid var(--verde-azul);
+}
+.ph-modal-cancel:hover { background: rgba(19, 142, 133, 0.1); }
+.ph-modal-save {
+  background: var(--verde-azul);
+  color: var(--crema);
+  box-shadow: inset 2px 4px 5px rgba(80, 231, 230, 0.2);
+}
+.ph-modal-save:hover { transform: scale(1.05); background: #0f7e76; }
+.ph-modal-save:active { transform: scale(0.97); }
+
+/* ============== FOOTER ============== */
+
+.ph-footer {
+  position: absolute;
+  left: -44px;
+  top: 920px;
+  width: 1528px;
+  height: 104px;
+  background: var(--turquesa);
+  display: flex;
+  align-items: center;
+  padding: 0 92px;
+  z-index: 20;
+}
+.ph-footer-left  { flex: 1; color: var(--crema); font-size: 16px; }
+.ph-footer-right { color: var(--crema); font-size: 16px; text-align: right; }
+
+/* ============== ANIMACIONES ============== */
+
+@keyframes ph-fade-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes ph-modal-in {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);     }
+}
+
+@keyframes ph-nota-in {
+  from { opacity: 0; transform: scale(0.5) rotate(-15deg); }
+  to   { opacity: 1; transform: scale(1)   rotate(0);      }
+}
+
+@keyframes ph-nota-out {
+  from { opacity: 1; transform: scale(1);   }
+  to   { opacity: 0; transform: scale(0.6) rotate(10deg); }
+}
+
+@keyframes ph-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-10px); }
+  75%      { transform: translateX(10px);  }
+}

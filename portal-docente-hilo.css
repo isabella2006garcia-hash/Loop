@@ -1,0 +1,413 @@
+/* =========================================================
+   LOOP — Portal docente · El hilo (vista profesor)
+   Sin Chewy — solo Balsamiq Sans
+   ========================================================= */
+
+:root {
+  --verde-oscuro:  #143A1E;
+  --crema:         #FFFAED;
+  --turquesa:      #50E7E6;
+  --verde-azul:    #138E85;
+  --verde-medio:   #76B683;
+  --verde-char:    #184F22;
+  --verde-nota:    #B5D5B3;
+  --polaroid-bg:   #F0E8D0;
+  --nota-amarilla: #F7E27A;
+  --nota-rosa:     #FFB8C6;
+  --chinche:       #D93A62;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--verde-oscuro);
+  font-family: 'Balsamiq Sans', sans-serif;
+  color: var(--crema);
+  overflow-x: hidden;
+}
+
+.ph-stage {
+  position: relative;
+  width: 1440px;
+  height: 1370px;
+  margin: 0 auto;
+  background: var(--verde-oscuro);
+  overflow: hidden;
+}
+
+/* ====================================================
+   HEADER
+   ==================================================== */
+
+.ph-header {
+  position: absolute; left: 0; top: 0;
+  width: 1440px; height: 91px;
+  z-index: 50;
+}
+.ph-header-bar {
+  position: absolute; left: -21px; top: 0;
+  width: 1461px; height: 91px;
+  background: var(--verde-nota);
+  pointer-events: none;
+}
+.ph-escudo {
+  position: absolute; left: 58px; top: 17px;
+  width: 52px; height: 57px; object-fit: contain; z-index: 55;
+}
+.ph-sep {
+  position: absolute; left: 131px; top: 7px;
+  width: 21px; height: 44px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--verde-char);
+  text-align: center; z-index: 55; pointer-events: none;
+}
+.ph-logo {
+  position: absolute; left: 174px; top: 20px;
+  width: 59px; height: 59px; object-fit: contain; z-index: 55;
+}
+.ph-brand {
+  position: absolute; left: 276px; top: 36px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--verde-char);
+  z-index: 55; pointer-events: none;
+}
+
+.ph-regresar {
+  position: absolute; left: 440px; top: 30px;
+  height: 34px; padding: 0 20px;
+  background: var(--verde-medio);
+  border: 3px solid var(--crema);
+  border-radius: 80px;
+  box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  font-size: 13px; font-weight: 700;
+  color: var(--crema);
+  white-space: nowrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  z-index: 60;
+}
+.ph-regresar:hover {
+  transform: scale(1.08) translateY(-1px);
+  box-shadow: 0 7px 10px rgba(0,0,0,0.3);
+  filter: drop-shadow(0 0 3px var(--turquesa));
+}
+.ph-regresar:active { transform: scale(0.98); }
+
+.ph-nav {
+  position: absolute; top: 0; left: 0;
+  width: 1440px; height: 91px; z-index: 60;
+}
+
+.ph-nav-link {
+  position: absolute;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 16px; text-align: center;
+  text-decoration: none;
+  color: var(--verde-azul);
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(.34,1.26,.64,1),
+              color 0.2s ease, text-shadow 0.2s ease;
+}
+.ph-nav-link:hover {
+  transform: scale(1.12);
+  color: var(--verde-char);
+  text-shadow: 0 2px 0 rgba(255,255,255,0.4);
+}
+.ph-nav-link:active { transform: scale(0.95); }
+
+.ph-nav-inicio   { left: 910px; top: 31px; width: 120px; }
+.ph-nav-queHago  { left: 1050px; top: 31px; width: 180px; }
+.ph-nav-hilo     {
+  left: 1240px; top: 31px; width: 120px;
+  color: var(--verde-char);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2.5px;
+  text-decoration-color: var(--verde-azul);
+  animation: ph-active-bob 2.6s ease-in-out infinite;
+}
+.ph-nav-hilo:hover { animation-play-state: paused; }
+
+@keyframes ph-active-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* ====================================================
+   TÍTULO
+   ==================================================== */
+
+.ph-titulo {
+  position: absolute; left: 110px; top: 160px;
+  width: 1220px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--crema);
+  z-index: 10;
+}
+
+/* ====================================================
+   SELECTOR DE GRUPOS
+   ==================================================== */
+
+.ph-selector {
+  position: absolute; left: 110px; top: 230px;
+  width: 1220px;
+  display: flex; align-items: center; gap: 20px;
+  z-index: 15;
+}
+
+.ph-selector-label {
+  color: var(--crema);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ph-tabs {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+
+.ph-tab {
+  background: var(--polaroid-bg);
+  color: var(--verde-char);
+  border: 2.5px solid var(--verde-char);
+  border-radius: 40px;
+  padding: 8px 20px;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.22s cubic-bezier(.34,1.26,.64,1),
+              background 0.22s ease, color 0.22s ease,
+              box-shadow 0.22s ease;
+  box-shadow: 0 3px 0 rgba(20,58,30,0.2);
+}
+.ph-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(20,58,30,0.25);
+}
+.ph-tab:active { transform: translateY(1px); box-shadow: 0 2px 0 rgba(20,58,30,0.2); }
+
+.ph-tab.ph-tab-active {
+  background: var(--turquesa);
+  color: var(--verde-char);
+  border-color: var(--verde-char);
+  box-shadow: 0 5px 0 var(--verde-char);
+}
+
+/* ====================================================
+   TABLERO
+   ==================================================== */
+
+.ph-tablero {
+  position: absolute; left: 110px; top: 290px;
+  width: 1220px; height: 806px;
+  z-index: 5;
+}
+
+.ph-tablero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ph-tablero-content {
+  position: absolute;
+  left: 60px; top: 60px;
+  right: 60px; bottom: 60px;
+  overflow: hidden;
+}
+
+/* Cabecera del tablero (nombre del grupo + status) */
+.ph-grupo-info {
+  position: absolute;
+  left: 16px; top: 10px;
+  display: flex; gap: 14px; align-items: center;
+  z-index: 10;
+}
+
+.ph-grupo-nombre {
+  background: var(--verde-char);
+  color: var(--crema);
+  font-weight: 700;
+  font-size: 20px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+  transform: rotate(-1.5deg);
+}
+
+.ph-grupo-status {
+  background: var(--turquesa);
+  color: var(--verde-char);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 7px 16px;
+  border-radius: 40px;
+  transform: rotate(1deg);
+}
+
+/* Items pinned en el tablero */
+.ph-item {
+  position: absolute;
+  animation: ph-item-in 0.5s cubic-bezier(.34,1.26,.64,1) both;
+}
+@keyframes ph-item-in {
+  0%   { opacity: 0; transform: translateY(-10px) scale(0.92) rotate(var(--rot, 0deg)); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--rot, 0deg)); }
+}
+
+/* Chinche rosa */
+.ph-item::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 18px; height: 18px;
+  background: radial-gradient(circle at 35% 35%, #ff6b89, var(--chinche) 60%, #8b2545);
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(0,0,0,0.35),
+              inset -2px -2px 3px rgba(0,0,0,0.3);
+  z-index: 3;
+}
+
+/* Nota tipo post-it */
+.ph-nota {
+  width: 220px;
+  padding: 24px 20px 20px;
+  background: var(--nota-amarilla);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+  font-family: 'Balsamiq Sans', sans-serif;
+  color: var(--verde-char);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ph-nota-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--verde-azul);
+  background: rgba(19,142,133,0.14);
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.ph-nota-text { font-weight: 400; }
+.ph-nota-text strong { font-weight: 700; }
+
+/* Polaroid */
+.ph-polaroid {
+  width: 180px;
+  padding: 10px 10px 16px;
+  background: #FFFEFA;
+  box-shadow: 0 8px 14px rgba(0,0,0,0.35);
+}
+.ph-polaroid-foto {
+  width: 100%;
+  height: 160px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.ph-polaroid-foto::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.3), transparent 60%);
+  pointer-events: none;
+}
+.ph-polaroid-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--verde-char);
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+
+/* "Fotos" simuladas con gradientes para las láminas de bioplástico */
+.ph-foto-crema      { background: linear-gradient(135deg,#F5E8C8 0%,#D9BC7A 60%,#B18D3E 100%); }
+.ph-foto-ambar      { background: linear-gradient(135deg,#F0D6A0 0%,#C89548 60%,#8A5A1C 100%); }
+.ph-foto-oscura     { background: linear-gradient(135deg,#B5884A 0%,#7D4F1C 60%,#4A2B0A 100%); }
+.ph-foto-verdosa    { background: linear-gradient(135deg,#D3D8A0 0%,#8A965C 60%,#4F5C2E 100%); }
+.ph-foto-clara      { background: linear-gradient(135deg,#FBF4DB 0%,#E9D8A6 60%,#C9AE68 100%); }
+.ph-foto-moho       {
+  background: linear-gradient(135deg,#C8B885 0%,#8E7F52 100%);
+  position: relative;
+}
+.ph-foto-moho::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle 12px at 30% 30%, rgba(80,120,60,0.6), transparent),
+    radial-gradient(circle  8px at 60% 60%, rgba(60, 90,50,0.5), transparent),
+    radial-gradient(circle 10px at 75% 25%, rgba(70,110,55,0.5), transparent),
+    radial-gradient(circle  6px at 20% 75%, rgba(50, 80,40,0.5), transparent);
+}
+
+/* Observación */
+.ph-obs {
+  width: 240px;
+  padding: 14px 18px;
+  background: var(--nota-rosa);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  font-size: 13px;
+  color: var(--verde-char);
+  line-height: 1.4;
+  font-family: 'Caveat', cursive;
+  font-size: 19px;
+  font-weight: 700;
+}
+.ph-obs-label {
+  display: block;
+  font-family: 'Balsamiq Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--chinche);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+/* Estado vacío */
+.ph-empty {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--verde-char);
+  font-size: 18px;
+  font-weight: 700;
+  background: rgba(255,250,237,0.85);
+  padding: 20px 32px;
+  border-radius: 14px;
+  border: 2.5px dashed var(--verde-char);
+}
+
+/* ====================================================
+   FOOTER
+   ==================================================== */
+
+.ph-footer {
+  position: absolute; left: 0; top: 1266px;
+  width: 1440px; height: 104px;
+  background: var(--turquesa);
+  display: flex; align-items: center; padding: 0 48px;
+  z-index: 5;
+}
+.ph-footer p { font-size: 16px; color: var(--crema); }

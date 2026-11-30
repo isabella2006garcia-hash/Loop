@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · Portal docente — Modelo Loop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-docente.css">
+</head>
+<body>
+
+<div class="pd-stage">
+
+  <!-- ============== HEADER ============== -->
+  <header class="pd-header">
+    <div class="pd-header-bar"></div>
+
+    <!-- Escudo del colegio -->
+    <img src="assets/qhs/escudo_colegio.png" class="pd-escudo" alt="IED Alexander Von Humboldt">
+
+    <!-- Separador + Logo + Portal docente -->
+    <span class="pd-sep">|</span>
+    <img src="assets/isotipo_oscuro.png" class="pd-logo" alt="Loop">
+    <span class="pd-brand">Portal docente</span>
+
+    <!-- Nav derecha -->
+    <nav class="pd-nav">
+      <a href="portal-docente.html" class="pd-nav-link pd-nav-modelo">Modelo Loop</a>
+      <a href="portal-docente-qhs.html" class="pd-nav-link pd-nav-queHago">¿Qué hago si...?</a>
+      <a href="#" class="pd-nav-link pd-nav-hilo" data-target="el-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== HERO ============== -->
+  <section class="pd-hero">
+    <img src="assets/portal/brujula.png" class="pd-hero-deco pd-hero-rumbo" alt="">
+    <img src="assets/portal/lupa.png" class="pd-hero-deco pd-hero-mira" alt="">
+    <h1 class="pd-hero-title">Guía de la metodología Loop</h1>
+    <p class="pd-hero-text">
+      Loop es un modelo para convertir cualquier laboratorio en una experiencia de pensamiento científico.
+      Esta guía resume sus bases para que puedas plantear laboratorios de otras temáticas, manteniendo
+      el mismo ciclo y las mismas fases.
+    </p>
+    <div class="pd-hero-indicator">
+      <span>Desplázate para empezar</span>
+      <div class="pd-hero-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- ============== BLOQUE 1: EL CICLO ============== -->
+  <section class="pd-block pd-block-ciclo">
+    <div class="pd-block-header">
+      <span class="pd-block-num">01</span>
+      <h2 class="pd-block-title">El ciclo de Loop</h2>
+    </div>
+    <p class="pd-block-intro">
+      En cada ronda, el grupo plantea una hipótesis, la prueba, analiza con evidencia y ajusta
+      para volver a explorar. El ciclo se repite: cada ronda parte de lo aprendido en la anterior.
+    </p>
+
+    <div class="pd-ciclo-grid">
+      <div class="pd-ciclo-card pd-ciclo-1">
+        <div class="pd-ciclo-num">1</div>
+        <h3>Plantear</h3>
+        <p>El grupo elige qué observar y construye su hipótesis.</p>
+      </div>
+      <div class="pd-ciclo-arrow pd-ciclo-arrow-1">→</div>
+
+      <div class="pd-ciclo-card pd-ciclo-2">
+        <div class="pd-ciclo-num">2</div>
+        <h3>Probar</h3>
+        <p>El grupo realiza la práctica y registra lo que ocurre.</p>
+      </div>
+      <div class="pd-ciclo-arrow pd-ciclo-arrow-2">↓</div>
+
+      <div class="pd-ciclo-card pd-ciclo-4">
+        <div class="pd-ciclo-num">4</div>
+        <h3>Ajustar</h3>
+        <p>El grupo decide qué cambiar y vuelve a explorar.</p>
+      </div>
+      <div class="pd-ciclo-arrow pd-ciclo-arrow-3">←</div>
+
+      <div class="pd-ciclo-card pd-ciclo-3">
+        <div class="pd-ciclo-num">3</div>
+        <h3>Analizar</h3>
+        <p>El grupo compara sus resultados con la hipótesis.</p>
+      </div>
+      <div class="pd-ciclo-arrow pd-ciclo-arrow-4">↑</div>
+    </div>
+  </section>
+
+  <!-- ============== BLOQUE 2: FASES EN SESIONES ============== -->
+  <section class="pd-block pd-block-sesiones">
+    <div class="pd-block-header">
+      <span class="pd-block-num">02</span>
+      <h2 class="pd-block-title">Cómo se organiza en sesiones</h2>
+    </div>
+
+    <div class="pd-sesiones-timeline">
+      <div class="pd-sesion">
+        <div class="pd-sesion-badge">Sesión 1</div>
+        <img src="assets/portal/brujula.png" class="pd-sesion-char" alt="">
+        <p>El grupo parte de una referencia, elige qué característica estudiar,
+           la convierte en algo observable y plantea su primera hipótesis.</p>
+      </div>
+
+      <div class="pd-sesion">
+        <div class="pd-sesion-badge">Sesión 2</div>
+        <img src="assets/portal/lupa.png" class="pd-sesion-char" alt="">
+        <p><strong>Primera ronda.</strong> El grupo realiza la práctica de referencia
+           y registra lo que observa.</p>
+      </div>
+
+      <div class="pd-sesion">
+        <div class="pd-sesion-badge">Sesión 3</div>
+        <img src="assets/portal/tache.png" class="pd-sesion-char" alt="">
+        <p>El grupo analiza sus resultados, plantea una segunda hipótesis, decide un cambio
+           y repite la práctica <em>(puede ocupar dos clases)</em>.</p>
+      </div>
+
+      <div class="pd-sesion">
+        <div class="pd-sesion-badge">Sesión 4</div>
+        <img src="assets/portal/bandera.png" class="pd-sesion-char" alt="">
+        <p>El grupo compara las dos rondas, evalúa si su hipótesis fue acertada y por qué,
+           y aplica lo aprendido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== BLOQUE 3: LAS 3 REGLAS ============== -->
+  <section class="pd-block pd-block-reglas">
+    <div class="pd-block-header">
+      <span class="pd-block-num">03</span>
+      <h2 class="pd-block-title">Las reglas que no cambian</h2>
+    </div>
+
+    <div class="pd-reglas-grid">
+      <div class="pd-regla">
+        <div class="pd-regla-num">Regla 1</div>
+        <h3>Una modificación principal por exploración</h3>
+        <p>Se cambia una sola variable y las demás se mantienen iguales.</p>
+      </div>
+
+      <div class="pd-regla">
+        <div class="pd-regla-num">Regla 2</div>
+        <h3>Toda modificación necesita una razón</h3>
+        <p>No se cambia "porque sí": se debe poder explicar qué se quiere mejorar o conocer.</p>
+      </div>
+
+      <div class="pd-regla">
+        <div class="pd-regla-num">Regla 3</div>
+        <h3>Una hipótesis no es una certeza</h3>
+        <p>Es una predicción que se pone a prueba; lo importante es explicar qué se pensó,
+           qué se hizo y qué evidencia se obtuvo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== BLOQUE 4: QUÉ CAMBIA Y QUÉ NO ============== -->
+  <section class="pd-block pd-block-cambia">
+    <div class="pd-block-header">
+      <span class="pd-block-num">04</span>
+      <h2 class="pd-block-title">Qué cambia y qué se mantiene</h2>
+    </div>
+
+    <div class="pd-cambia-cols">
+      <div class="pd-cambia-col pd-cambia-mantiene">
+        <div class="pd-cambia-head">
+          <span class="pd-cambia-icon">✓</span>
+          <h3>Lo que se mantiene</h3>
+        </div>
+        <ul>
+          <li>El ciclo: hipótesis, prueba, análisis con evidencia y ajuste.</li>
+          <li>Las fases de cada sesión.</li>
+          <li>Las tres reglas.</li>
+          <li>El trabajo en grupo, con registros compartidos.</li>
+          <li>El rol del docente: acompaña y no da la receta.</li>
+        </ul>
+      </div>
+
+      <div class="pd-cambia-col pd-cambia-muta">
+        <div class="pd-cambia-head">
+          <span class="pd-cambia-icon">↻</span>
+          <h3>Lo que cambia</h3>
+        </div>
+        <ul>
+          <li>El tema del laboratorio.</li>
+          <li>Los materiales y el procedimiento de referencia.</li>
+          <li>La característica que el grupo puede estudiar.</li>
+          <li>Qué se observa y cómo se registra.</li>
+          <li>La aplicación final de lo aprendido.</li>
+          <li>El tiempo que ocupa cada sesión.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== BLOQUE 5: DISEÑA TU LABORATORIO ============== -->
+  <section class="pd-block pd-block-disenar">
+    <div class="pd-block-header">
+      <span class="pd-block-num">05</span>
+      <h2 class="pd-block-title">Cómo plantear tu propio laboratorio Loop</h2>
+    </div>
+    <p class="pd-block-intro">Un camino de nueve pasos para transformar cualquier tema en una experiencia Loop.</p>
+
+    <div class="pd-pasos">
+      <div class="pd-paso"><span class="pd-paso-num">1</span>
+        <p>Elige el <strong>tema</strong> y el fenómeno que los estudiantes van a explorar.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">2</span>
+        <p>Define <strong>2 o 3 características</strong> entre las que cada grupo pueda elegir una para estudiar.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">3</span>
+        <p>Conviértelas en algo <strong>observable</strong>: qué pueden ver, medir o comparar.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">4</span>
+        <p>Escribe un procedimiento de referencia con <strong>rangos</strong> y no con cantidades fijas,
+           para que los grupos decidan dentro de esos límites.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">5</span>
+        <p>Identifica qué puede cambiar cada grupo y recuerda que <strong>solo se cambia una cosa por ronda</strong>.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">6</span>
+        <p>Organiza el laboratorio en sesiones: <strong>plantear, probar, analizar y ajustar, comparar y aplicar</strong>.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">7</span>
+        <p>Prevé el <strong>registro de evidencia</strong>: una tabla para anotar lo observado y comparar las rondas.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">8</span>
+        <p>Calcula los <strong>tiempos</strong>: por ejemplo secados, repeticiones o clases adicionales.</p>
+      </div>
+      <div class="pd-paso"><span class="pd-paso-num">9</span>
+        <p>Ten en cuenta los <strong>materiales, la seguridad</strong> y las normas del laboratorio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== BLOQUE 6: PREGUNTAS PARA REVISAR ============== -->
+  <section class="pd-block pd-block-revisar">
+    <div class="pd-block-header">
+      <span class="pd-block-num">06</span>
+      <h2 class="pd-block-title">Preguntas para revisar tu laboratorio</h2>
+    </div>
+    <p class="pd-block-intro">Usa este checklist antes de llevar tu laboratorio al aula.</p>
+
+    <div class="pd-check-list">
+      <label class="pd-check">
+        <input type="checkbox">
+        <span class="pd-check-box"></span>
+        <span class="pd-check-text">¿Cada grupo puede plantear una hipótesis propia?</span>
+      </label>
+      <label class="pd-check">
+        <input type="checkbox">
+        <span class="pd-check-box"></span>
+        <span class="pd-check-text">¿Hay una referencia con rangos y no una receta cerrada?</span>
+      </label>
+      <label class="pd-check">
+        <input type="checkbox">
+        <span class="pd-check-box"></span>
+        <span class="pd-check-text">¿Cada grupo cambia una sola cosa por ronda y explica por qué?</span>
+      </label>
+      <label class="pd-check">
+        <input type="checkbox">
+        <span class="pd-check-box"></span>
+        <span class="pd-check-text">¿Hay al menos dos rondas para comparar resultados?</span>
+      </label>
+      <label class="pd-check">
+        <input type="checkbox">
+        <span class="pd-check-box"></span>
+        <span class="pd-check-text">¿El registro permite basar las conclusiones en evidencia?</span>
+      </label>
+      <label class="pd-check">
+        <input type="checkbox">
+        <span class="pd-check-box"></span>
+        <span class="pd-check-text">¿El docente acompaña con preguntas sin dar la respuesta?</span>
+      </label>
+    </div>
+
+    <div class="pd-cierre">
+      <img src="assets/portal/bandera.png" class="pd-cierre-char" alt="">
+      <p>Si marcaste todas, ya tienes un laboratorio Loop listo para explorar.</p>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="pd-footer">
+    <p>Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García · Universidad del Norte · 2026</p>
+  </footer>
+
+</div>
+
+<script src="portal-docente.js"></script>
+</body>
+</html>

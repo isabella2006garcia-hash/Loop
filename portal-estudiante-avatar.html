@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Loop · Personaliza tu ávatar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal-estudiante-avatar.css">
+</head>
+<body>
+
+<div class="pa-stage">
+
+  <!-- ============== HEADER ============== -->
+  <header class="pa-header">
+    <img src="assets/portal/header_bar.png" class="pa-header-bar" alt="Portal estudiante">
+
+    <nav class="pa-nav">
+      <a href="portal-estudiante.html" class="pa-nav-link pa-nav-inicio">Inicio</a>
+      <a href="portal-estudiante-registro.html" class="pa-nav-link pa-nav-equipo">Equipo</a>
+      <a href="portal-estudiante-hilo.html" class="pa-nav-link pa-nav-hilo">El hilo</a>
+    </nav>
+  </header>
+
+  <!-- ============== TABLERO ============== -->
+  <div class="pa-tablero-wrap">
+    <img src="assets/portal/tablero.png" class="pa-tablero" alt="">
+
+    <!-- 4 avatares (2x2 a la izquierda) -->
+    <div class="pa-avatares">
+      <button class="pa-avatar" data-avatar="nino_1" style="left: 90px; top: 90px;">
+        <img src="assets/avatar/nino_1.png" alt="Niño 1">
+      </button>
+      <button class="pa-avatar" data-avatar="nina_3" style="left: 265px; top: 90px;">
+        <img src="assets/avatar/nina_3.png" alt="Niña 3">
+      </button>
+      <button class="pa-avatar" data-avatar="nina_1" style="left: 90px; top: 330px;">
+        <img src="assets/avatar/nina_1.png" alt="Niña 1">
+      </button>
+      <button class="pa-avatar" data-avatar="nino_2" style="left: 265px; top: 330px;">
+        <img src="assets/avatar/nino_2.png" alt="Niño 2">
+      </button>
+    </div>
+
+    <!-- 11 stickers esparcidos en el lado derecho del tablero -->
+    <div class="pa-stickers" id="pa-stickers">
+      <img src="assets/avatar/sticker_1.png"  class="pa-sticker" data-id="1"  style="left: 511px; top: 150px; width: 60px;" alt="sticker 1">
+      <img src="assets/avatar/sticker_2.png"  class="pa-sticker" data-id="2"  style="left: 584px; top: 109px; width: 72px;" alt="sticker 2">
+      <img src="assets/avatar/sticker_3.png"  class="pa-sticker" data-id="3"  style="left: 606px; top: 183px; width: 50px;" alt="sticker 3">
+      <img src="assets/avatar/sticker_4.png"  class="pa-sticker" data-id="4"  style="left: 473px; top: 226px; width: 76px;" alt="sticker 4">
+      <img src="assets/avatar/sticker_5.png"  class="pa-sticker" data-id="5"  style="left: 640px; top: 263px; width: 61px;" alt="sticker 5">
+      <img src="assets/avatar/sticker_6.png"  class="pa-sticker" data-id="6"  style="left: 669px; top: 147px; width: 61px;" alt="sticker 6">
+      <img src="assets/avatar/sticker_7.png"  class="pa-sticker" data-id="7"  style="left: 571px; top: 274px; width: 56px;" alt="sticker 7">
+      <img src="assets/avatar/sticker_8.png"  class="pa-sticker" data-id="8"  style="left: 508px; top: 335px; width: 54px;" alt="sticker 8">
+      <img src="assets/avatar/sticker_9.png"  class="pa-sticker" data-id="9"  style="left: 586px; top: 352px; width: 54px;" alt="sticker 9">
+      <img src="assets/avatar/sticker_10.png" class="pa-sticker" data-id="10" style="left: 687px; top: 369px; width: 60px;" alt="sticker 10">
+      <img src="assets/avatar/sticker_11.png" class="pa-sticker" data-id="11" style="left: 430px; top: 109px; width: 61px;" alt="sticker 11">
+    </div>
+  </div>
+
+  <!-- ============== PANEL DERECHO ============== -->
+  <aside class="pa-panel">
+    <h1 class="pa-titulo">Personaliza tu ávatar</h1>
+
+    <div class="pa-nota-verde pa-nota-1">
+      <p>Selecciona uno de los tipos de ávatar y añade los accesorios que quieras</p>
+    </div>
+
+    <div class="pa-nota-verde pa-nota-2">
+      <p>Cuando termines, haz click en el botón "Guardar ávatar"</p>
+    </div>
+
+    <button class="pa-guardar" id="pa-guardar">Guardar ávatar</button>
+  </aside>
+
+  <!-- ============== TABS DEBAJO DEL TABLERO ============== -->
+  <div class="pa-tabs">
+    <button class="pa-tab" data-target="inicio">
+      <img src="assets/avatar/pestana_inicio.png" alt="Inicio">
+    </button>
+    <button class="pa-tab pa-tab-active" data-target="equipo" aria-current="page">
+      <img src="assets/avatar/pestana_equipo_activa.png" alt="Equipo">
+    </button>
+    <button class="pa-tab" data-target="el-hilo">
+      <img src="assets/avatar/pestana_hilo.png" alt="El hilo">
+    </button>
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <div class="pa-footer">
+    <p class="pa-footer-left">Loop es un proyecto de grado de Diseño Industrial hecho por Isabella García</p>
+    <p class="pa-footer-right">Universidad del Norte &nbsp;&nbsp; 2026</p>
+  </div>
+
+</div>
+
+<script src="portal-estudiante-avatar.js"></script>
+</body>
+</html>
